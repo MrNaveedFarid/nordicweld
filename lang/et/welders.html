@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="et" class="scroll-smooth" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keevitajatele | NORDIC WELD</title>
+    <meta name="description"
+        content="Nordic Weld exclusively works with certified welders. We offer top projects in Norway with a guarantee of equal treatment and compliant conditions.">
+    
+    <!-- SEO Language Tags -->
+    <link rel="alternate" hreflang="et" href="https://nordicweld.eu/welders.html" />
+    <link rel="alternate" hreflang="no" href="https://nordicweld.eu/lang/no/welders.html" />
+    <link rel="alternate" hreflang="et" href="https://nordicweld.eu/lang/et/welders.html" />
+    <link rel="alternate" hreflang="pl" href="https://nordicweld.eu/lang/pl/welders.html" />
+    <link rel="alternate" hreflang="ro" href="https://nordicweld.eu/lang/ro/welders.html" />
+    <link rel="alternate" hreflang="ru" href="https://nordicweld.eu/lang/ru/welders.html" />
+    <link rel="alternate" hreflang="x-default" href="https://nordicweld.eu/welders.html" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Reusing same CSS architecture from index.html -->
+    <style>
+        :root {
+            /* Theme Variables - Dark Mode (Default) */
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #141417;
+            --bg-overlay: rgba(10, 10, 12, 0.9);
+            --bg-footer: rgba(0, 0, 0, 0.9);
+
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+
+            --border-color: #222227;
+            --border-card: #33333a;
+
+            --accent-orange: #f97316;
+            --accent-orange-hover: #ea580c;
+            --accent-blue: #0ea5e9;
+
+            --glow-blue: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, rgba(10, 10, 12, 0) 70%);
+
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="light"] {
+            /* Theme Variables - Hele Mode */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-overlay: rgba(255, 255, 255, 0.95);
+            --bg-footer: #f1f5f9;
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+
+            --border-color: #e2e8f0;
+            --border-card: #cbd5e1;
+
+            --accent-orange: #ea580c;
+            --accent-blue: #0284c7;
+
+            --glow-blue: radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
+
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+            font-family: 'Roboto', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-head {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-primary);
+        }
+
+        .text-primary {
+            color: var(--text-primary);
+        }
+
+        .text-secondary {
+            color: var(--text-secondary);
+        }
+
+        .text-accent-orange {
+            color: var(--accent-orange);
+        }
+
+        .text-accent-blue {
+            color: var(--accent-blue);
+        }
+
+        .bg-primary {
+            background-color: var(--bg-primary);
+        }
+
+        .bg-secondary {
+            background-color: var(--bg-secondary);
+        }
+
+        .border-theme {
+            border-color: var(--border-color);
+        }
+
+        .header-glass {
+            background-color: var(--bg-overlay);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .glow-blue {
+            background: var(--glow-blue);
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-card);
+        }
+
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 44px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--border-card);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 3px;
+            content: "";
+            height: 18px;
+            left: 3px;
+            position: absolute;
+            transition: .4s;
+            width: 18px;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-orange);
+        }
+
+        /* Note: keep orange switch for consistency across site */
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .hamburger-line {
+            background-color: var(--text-primary);
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="relative overflow-x-hidden selection:bg-sky-500 selection:text-white antialiased">
+    <div
+        class="glow-blue absolute top-32 right-0 w-[1000px] h-[1000px] rounded-full pointer-events-none z-0 mix-blend-screen transition-all duration-500">
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="fixed top-0 w-full z-50 header-glass transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../../index.html" class="font-head font-black tracking-widest text-primary text-2xl z-50">
+                NORDIC<span class="text-accent-orange">WELD</span>
+            </a>
+
+            <!-- Mobile Controls & Language Switcher -->
+            <div class="flex items-center gap-4 z-50 md:order-last">
+                
+                <!-- Global Language Switcher -->
+                <div class="relative group cursor-pointer border-r md:border-r-0 md:border-l border-theme pr-4 md:pr-0 md:pl-4">
+                    <div class="flex items-center gap-2 text-primary hover:text-accent-orange transition-colors font-head font-bold uppercase text-sm tracking-wider">
+                        <img src="https://flagcdn.com/w40/ee.png" alt="Eesti (ET)" class="w-6 h-4 md:w-8 md:h-5.5 object-cover shadow-sm rounded-sm">
+                        <span class="hidden md:inline">ET</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180 hidden md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <!-- Dropdown -->
+                    <div class="absolute right-0 top-full mt-4 w-48 bg-secondary border border-border-card rounded-sm shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right">
+                        <ul class="py-2 flex flex-col">
+                            <li><a href="../../welders.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/gb.png" class="w-5 h-3.5 object-cover rounded-sm"> English (EN)</a></li>
+                            <li><a href="../no/welders.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/no.png" class="w-5 h-3.5 object-cover rounded-sm"> Norsk (NO)</a></li>
+                            <li><a href="welders.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm font-bold text-accent-orange"><img src="https://flagcdn.com/w40/ee.png" class="w-5 h-3.5 object-cover rounded-sm"> Eesti (ET)</a></li>
+                            <li><a href="../pl/welders.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/pl.png" class="w-5 h-3.5 object-cover rounded-sm"> Polski (PL)</a></li>
+                            <li><a href="../ro/welders.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/ro.png" class="w-5 h-3.5 object-cover rounded-sm"> Română (RO)</a></li>
+                            <li><a href="../ru/welders.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/ru.png" class="w-5 h-3.5 object-cover rounded-sm"> Русский (RU)</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Mobile Controls container -->
+                <div class="flex items-center gap-4 md:hidden z-50">
+                    <label class="theme-switch" for="checkbox-mobile" aria-label="Toggle Theme">
+                    <input type="checkbox" id="checkbox-mobile" class="theme-toggle-input" />
+                    <div class="slider"></div>
+                </label>
+
+                <button id="navToggle" class="flex flex-col gap-1.5 p-2" aria-label="Menu">
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav id="mainNav"
+                class="absolute md:relative top-0 left-0 w-full md:w-auto h-screen md:h-auto bg-primary md:bg-transparent -translate-y-full md:translate-y-0 transition-transform duration-300 flex items-center justify-center -z-10 md:z-auto border-b md:border-none border-theme">
+                <ul class="flex flex-col md:flex-row gap-8 md:gap-8 items-center text-center">
+                    <li><a href="../../index.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-primary hover:text-accent-orange transition-colors">Avaleht</a>
+                    </li>
+                    <li><a href="clients.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-primary hover:text-accent-orange transition-colors">Klientidele</a></li>
+                    <li><a href="welders.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-accent-blue transition-colors">For
+                            Welders</a></li>
+
+                    <!-- Desktop Theme Toggle -->
+                    <li class="hidden md:flex items-center ml-4 pl-4 border-l border-theme">
+                        <span class="text-xs font-head font-bold uppercase mr-2 text-secondary">Hele</span>
+                        <label class="theme-switch" for="checkbox-desktop" aria-label="Toggle Theme">
+                            <input type="checkbox" id="checkbox-desktop" class="theme-toggle-input" />
+                            <div class="slider"></div>
+                        </label>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="pt-32 pb-24 relative z-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <p
+                class="font-head font-black tracking-[0.2em] text-accent-blue text-xs md:text-sm uppercase mb-4 animate-pulse mt-8">
+                Euroopa Kandidaatidele</p>
+            <h1 class="font-head font-black uppercase text-4xl md:text-6xl leading-[1.1] mb-8">
+                Tere tulemast Norrasse.<br>Mõistame teie käsitööd.
+            </h1>
+
+            <div
+                class="space-y-6 text-lg font-light leading-relaxed mb-16 border-l-4 border-accent-blue pl-6 py-2 bg-secondary/50 rounded-r-sm shadow-sm backdrop-blur-sm">
+                <p>
+                    Kas kaalute reisimist Norrasse, et töötada keevitajana? Olete õiges kohas. Me tegeleme AINULT keevitajatega. Te olete meie jaoks spetsialist.
+                </p>
+                <p>
+                    Norras on püsiv nõudlus oskustööliste järele. Meie eesmärk on pakkuda turvalist ja tulutoovat töökeskkonda.
+                </p>
+                <p>
+                    Kas olete suhelnud agentidega, kes ei tee vahet TIG ja MAG keevitusel? Meiega räägite oma keelt. Tunneme NS-EN ISO 9606 sertifikaate ja leiame teile parima projekti.
+                </p>
+            </div>
+
+            <div class="text-center mt-12 mb-12">
+                <h2 class="font-head font-black uppercase text-3xl md:text-4xl text-accent-blue tracking-wide">KAS OLED HUVITATUD? <br> <br> TÄIDA SEE VORM</h2>
+            </div>
+
+            <!-- Application Form -->
+
+
+            <form action="https://formsubmit.co/thomas@nordicweld.eu" method="POST" enctype="multipart/form-data"
+                class="card p-8 rounded-sm space-y-8">
+                <!-- Honeypot -->
+                <input type="text" name="_honey" style="display:none">
+                <!-- Success Page Redirect -->
+                <input type="hidden" name="_next" value="https://nordicweld.eu/welders.html#applied">
+                <!-- Subject -->
+                <input type="hidden" name="_subject" value="New Welder Application!">
+
+                <div>
+                    <h3 class="font-head font-bold uppercase text-accent-blue border-b border-theme pb-2 mb-4">
+                        KEEVITUSPROTSESS (PEAFILTER)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="process_mma"
+                                value="111 - MMA" class="accent-sky-500"> 111 – MMA</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="process_mig"
+                                value="131 - MIG" class="accent-sky-500"> 131 – MIG</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="process_mag_solid" value="135 - MAG solid wire" class="accent-sky-500"> 135 –
+                            MAG solid wire</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="process_mag_flux" value="136 - MAG flux-cored wire" class="accent-sky-500">
+                            136 – MAG flux-cored wire</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="process_metal_powder" value="138 - Metal powder" class="accent-sky-500"> 138 –
+                            Metal powder</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="process_tig"
+                                value="141 - TIG" class="accent-sky-500"> 141 – TIG</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="process_saw"
+                                value="121 - SAW" class="accent-sky-500"> 121 – SAW</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">Kogemuse aastad</label>
+                    <select name="experience_years" required
+                        class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-blue transition-colors appearance-none">
+                        <option value="0-2">0–2</option>
+                        <option value="2-5">2–5</option>
+                        <option value="5-10">5–10</option>
+                        <option value="10+">10+</option>
+                    </select>
+                </div>
+
+                <div>
+                    <h3 class="font-head font-bold uppercase text-accent-blue border-b border-theme pb-2 mb-4">
+                        MATERJAL</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="mat_carbon_steel" value="Süsinikteras" class="accent-sky-500"> Carbon
+                            steel</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="mat_stainless_steel" value="Roostevaba teras" class="accent-sky-500"> Stainless
+                            steel</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="mat_duplex"
+                                value="Duplex" class="accent-sky-500"> Duplex</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="mat_superduplex" value="Superduplex" class="accent-sky-500">
+                            Superduplex</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="mat_aluminium" value="Aluminium" class="accent-sky-500"> Aluminium</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="mat_titanium"
+                                value="Titanium" class="accent-sky-500"> Titanium</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="mat_inconel"
+                                value="Inconel" class="accent-sky-500"> Inconel</label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-head font-bold uppercase text-accent-blue border-b border-theme pb-2 mb-4">
+                        ASENDID JA TORUD (OLULINE)</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="pos_plate"
+                                value="Plaat" class="accent-sky-500"> Plaat</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="pos_pipe"
+                                value="Toru" class="accent-sky-500"> Toru</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="pos_6g"
+                                value="6G" class="accent-sky-500"> 6G</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="pos_5g"
+                                value="5G" class="accent-sky-500"> 5G</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="pos_pf"
+                                value="PF" class="accent-sky-500"> PF</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="pos_pc"
+                                value="PC" class="accent-sky-500"> PC</label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-head font-bold uppercase text-accent-blue border-b border-theme pb-2 mb-4">
+                        SERTIFITSEERIMINE</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="cert_9606_1"
+                                value="EN ISO 9606-1" class="accent-sky-500"> EN ISO
+                            9606-1</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="cert_9606_2"
+                                value="EN ISO 9606-2" class="accent-sky-500"> EN ISO
+                            9606-2</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="cert_9606_3"
+                                value="EN ISO 9606-3" class="accent-sky-500"> EN ISO
+                            9606-3</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="cert_9606_4"
+                                value="EN ISO 9606-4" class="accent-sky-500"> EN ISO
+                            9606-4</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="cert_9606_5"
+                                value="EN ISO 9606-5" class="accent-sky-500"> EN ISO
+                            9606-5</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="cert_asme"
+                                value="ASME IX" class="accent-sky-500"> ASME IX</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="cert_norsok"
+                                value="NORSOK Kogemus" class="accent-sky-500"> NORSOK
+                            experience</label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-head font-bold uppercase text-accent-blue border-b border-theme pb-2 mb-4">TÖÖKOGEMUS KESKKONDADES</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="env_shipyard"
+                                value="Laevatehas" class="accent-sky-500"> Laevatehas</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="env_process"
+                                value="Protsessitööstus" class="accent-sky-500"> Process
+                            industry</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="env_oilgas"
+                                value="Nafta ja gaas" class="accent-sky-500"> Nafta ja gaas</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="env_onshore"
+                                value="Maismaa" class="accent-sky-500"> Maismaa</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="env_offshore"
+                                value="Avameri" class="accent-sky-500"> Avameri</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="env_rotation"
+                                value="Rotatsioon" class="accent-sky-500"> Rotatsioon</label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-head font-bold uppercase text-accent-blue border-b border-theme pb-2 mb-4">
+                        VALMIS AVAMEREKS</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-2 gap-3 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="ready_medical" value="Kehtiv avamere tervisetõend" class="accent-sky-500"> Valid
+                            offshore medical</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="ready_safety"
+                                value="Ohutuskoolitus" class="accent-sky-500"> Safety
+                            course</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="ready_fall"
+                                value="Kukkumiskaitse" class="accent-sky-500"> Fall
+                            protection</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="ready_hotwork" value="Kuumad tööd" class="accent-sky-500"> Kuumad tööd</label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-head font-bold uppercase text-accent-blue border-b border-theme pb-2 mb-4">LOPLIK ÜLESLAADIMINE</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-secondary/10 border border-theme rounded-sm">
+                            <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">Keevitussertifikaadid</label>
+                            <input type="file" name="upload_weldcert" required
+                                class="w-full text-sm text-secondary file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:text-sm file:font-bold file:bg-primary file:text-accent-blue hover:file:bg-secondary/20 cursor-pointer">
+                        </div>
+                        <div class="p-4 bg-secondary/10 border border-theme rounded-sm">
+                            <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">CV</label>
+                            <input type="file" name="upload_cv"
+                                class="w-full text-sm text-secondary file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:text-sm file:font-bold file:bg-primary file:text-accent-blue hover:file:bg-secondary/20 cursor-pointer">
+                        </div>
+                        <div class="p-4 bg-secondary/10 border border-theme rounded-sm">
+                            <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">Koolituse sertifikaadid</label>
+                            <input type="file" name="upload_coursecert"
+                                class="w-full text-sm text-secondary file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:text-sm file:font-bold file:bg-primary file:text-accent-blue hover:file:bg-secondary/20 cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-sky-600 hover:bg-sky-500 text-white font-head font-bold uppercase tracking-wider text-sm py-4 rounded-sm transition-colors mt-8 shadow-[0_0_20px_#0ea5e9]">
+                    Esita Kvalifikatsiooniprofiil
+                </button>
+            </form>
+
+            <div id="applied"
+                class="hidden target:block mt-8 p-4 bg-green-900/20 border border-green-500/30 rounded-sm text-center">
+                <p class="text-green-400 font-bold">Täname kandideerimise eest!</p>
+                <p class="text-sm text-secondary">Oleme Teie teabe kätte saanud ja võtame peagi ühendust.
+                </p>
+            </div>
+        </div>
+
+
+
+        <!-- Career Management Modules -->
+        <div class="grid md:grid-cols-2 gap-6 mb-16">
+            <div class="card p-6 rounded-sm">
+                <h4 class="font-head font-bold uppercase text-sm mb-3 text-accent-blue">Karjääri Stabiilsus ja Järjepidevus</h4>
+                <p class="font-light text-sm text-secondary">Me haldame teie pikaajalist karjääri Norras. Planeerides järgmisi ülesandeid proaktiivselt, tagame karjääri stabiilsuse.</p>
+            </div>
+            <div class="card p-6 rounded-sm">
+                <h4 class="font-head font-bold uppercase text-sm mb-3 text-accent-blue">Struktureeritud Ümberpaigutamine</h4>
+                <p class="font-light text-sm text-secondary">Hoolitseme teie paberimajanduse eest ja pakume struktureeritud kolimistoetust.</p>
+            </div>
+            <div class="card p-6 rounded-sm md:col-span-2 text-center md:px-16 border-t border-theme">
+                <h4 class="font-head font-bold uppercase text-sm mb-3 text-accent-blue">Kirjalik Tööleping
+                </h4>
+                <p class="font-light text-sm text-secondary">Teie õigused on täielikult kaitstud. Iga töökoht tagab ametliku lepinguga Norra palga.</p>
+            </div>
+        </div>
+
+        <!-- Absolute Requirements -->
+        <div class="mb-20">
+            <h2 class="font-head font-bold text-2xl uppercase mb-8 border-b border-theme pb-2">5 Absoluutset Nõuet</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card p-6 rounded-sm border-t-2 border-t-accent-blue">
+                    <h3 class="font-head font-bold uppercase mb-2">1. Kehtiv Sertifikaat</h3>
+                    <p class="font-light text-sm">Uuendatud sertifikaadid, mis vastavad projektile.</p>
+                </div>
+                <div class="card p-6 rounded-sm border-t-2 border-t-accent-blue">
+                    <h3 class="font-head font-bold uppercase mb-2">2. Kehtiv ID</h3>
+                    <p class="font-light text-sm">Kehtiv pass või isikutunnistus.</p>
+                </div>
+                <div class="card p-6 rounded-sm border-t-2 border-t-accent-blue">
+                    <h3 class="font-head font-bold uppercase mb-2">3. ID Kontroll</h3>
+                    <p class="font-light text-sm">Isiklik visiit maksuametisse D-numbri jaoks.
+                    </p>
+                </div>
+                <div class="card p-6 rounded-sm border-t-2 border-t-accent-blue">
+                    <h3 class="font-head font-bold uppercase mb-2">4. Kirjalik Leping</h3>
+                    <p class="font-light text-sm">Sõlmitud tööleping meiega.</p>
+                </div>
+                <div class="card p-6 rounded-sm border-t-2 border-t-accent-blue lg:col-span-2">
+                    <h3 class="font-head font-bold uppercase mb-2">5. HSE ja Võrdne Kohtlemine</h3>
+                    <p class="font-light text-sm">Norra ohutuseeskirjade järgimine.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Process Timeline -->
+        <h2 class="font-head font-bold text-2xl uppercase mb-8 border-b border-theme pb-2">Kuidas see töötab: Samm-Sammult</h2>
+
+        <div
+            class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-theme before:bg-gradient-to-b before:from-transparent before:via-[var(--border-color)] before:to-transparent">
+
+            <!-- Step 1 -->
+            <div
+                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <div
+                    class="flex items-center justify-center w-10 h-10 rounded-full border border-theme bg-primary text-accent-blue font-bold font-head z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                    1
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] card p-6 rounded-sm">
+                    <h3 class="font-head font-bold uppercase mb-2">Registreerimine</h3>
+                    <p class="font-light text-sm">Täitke vorm ja esitage oma sertifikaadid.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div
+                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <div
+                    class="flex items-center justify-center w-10 h-10 rounded-full border border-theme bg-primary text-accent-blue font-bold font-head z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                    2
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] card p-6 rounded-sm">
+                    <h3 class="font-head font-bold uppercase mb-2">Projekti Sobitamine</h3>
+                    <p class="font-light text-sm">Sobitame teie oskused õige projektiga.</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div
+                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <div
+                    class="flex items-center justify-center w-10 h-10 rounded-full border border-theme bg-primary text-accent-blue font-bold font-head z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                    3
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] card p-6 rounded-sm">
+                    <h3 class="font-head font-bold uppercase mb-2">Leping ja Garantii</h3>
+                    <p class="font-light text-sm">Sõlmime võrdsustatud töötasuga töölepingu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div
+                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <div
+                    class="flex items-center justify-center w-10 h-10 rounded-full border border-theme bg-primary text-accent-blue font-bold font-head z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                    4
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] card p-6 rounded-sm">
+                    <h3 class="font-head font-bold uppercase mb-2">Bürokraatia Korras</h3>
+                    <p class="font-light text-sm">Aitame politsei ja maksuameti paberitega.</p>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div
+                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <div
+                    class="flex items-center justify-center w-10 h-10 rounded-full border border-theme bg-primary text-accent-blue font-bold font-head z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                    5
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] card p-6 rounded-sm">
+                    <h3 class="font-head font-bold uppercase mb-2">Reisimine ja Majutus</h3>
+                    <p class="font-light text-sm">Tagame kindla ja mugava majutuse.</p>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div
+                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <div
+                    class="flex items-center justify-center w-10 h-10 rounded-full border border-theme bg-primary text-accent-blue font-bold font-head z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                    6
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] card p-6 rounded-sm">
+                    <h3 class="font-head font-bold uppercase mb-2">HSE ja Teostus</h3>
+                    <p class="font-light text-sm">Anname vajaliku turvakoolituse.</p>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div
+                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <div
+                    class="flex items-center justify-center w-10 h-10 rounded-full border border-theme bg-primary text-accent-blue font-bold font-head z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                    7
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] card p-6 rounded-sm">
+                    <h3 class="font-head font-bold uppercase mb-2">Sügav Järelvalve</h3>
+                    <p class="font-light text-sm">Hoiame teiega ühendust ja hoiame tingimused parimal tasemel.</p>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </main>
+
+    <!-- ===== CLEAN FOOTER ===== -->
+    <footer class="py-16 relative z-10"
+        style="background-color: var(--bg-footer); border-top: 1px solid var(--border-color);">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="font-head font-black tracking-widest text-primary text-3xl mb-4">
+                NORDIC<span class="text-accent-orange">WELD</span>
+            </div>
+            <p class="text-secondary font-light text-sm mb-10 max-w-md mx-auto">
+                Spetsialiseerunud keevituspersonal. Täielik vastavus.
+            </p>
+
+            <div
+                class="flex flex-col md:flex-row justify-center items-center gap-8 font-head font-bold text-sm text-primary">
+                <div class="flex items-center gap-2 hover:text-accent-orange transition-colors cursor-pointer">
+                    <span class="text-accent-orange">📞</span> +47 40333333
+                </div>
+                <div class="flex items-center gap-2 hover:text-accent-blue transition-colors cursor-pointer">
+                    <span class="text-accent-blue">✉️</span> office@nordicweld.eu
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-secondary">📍</span> NORDICWELD<br>Rotermanni tn 6, 10111 Tallinn
+                </div>
+            </div>
+
+            <div class="mt-16 pt-10 border-t border-theme flex flex-col items-center">
+                <p
+                    class="text-xs md:text-sm font-head font-bold uppercase tracking-[0.2em] text-secondary opacity-60 mb-8 text-center">
+                    Tegutseme professionaalses ökosüsteemis
+                </p>
+                <div class="flex flex-wrap md:flex-nowrap justify-center items-center gap-6 md:gap-10">
+                    <img src="../../logos/aew_logo.png" alt="Association of Estonian Welders"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="../../logos/eu flag.png" alt="EU Ecosystem"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="../../logos/european wleding assciation.png" alt="European Welding Association"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // --- Theme Toggle Logic ---
+        const themeInputs = document.querySelectorAll('.theme-toggle-input');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersHele = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+        let currentTheme = 'light';
+
+        htmlElement.setAttribute('data-theme', currentTheme);
+        themeInputs.forEach(input => {
+            input.checked = (currentTheme === 'light');
+        });
+
+        themeInputs.forEach(input => {
+            input.addEventListener('change', (e) => {
+                const isHele = e.target.checked;
+                const newTheme = isHele ? 'light' : 'dark';
+
+                htmlElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+
+                themeInputs.forEach(cb => {
+                    if (cb !== e.target) cb.checked = isHele;
+                });
+            });
+        });
+
+        // --- Mobile Nav Logic ---
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        const lines = navToggle.querySelectorAll('.hamburger-line');
+
+        navToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('-translate-y-full');
+
+            lines[0].classList.toggle('translate-y-2');
+            lines[0].classList.toggle('rotate-45');
+            lines[1].classList.toggle('opacity-0');
+            lines[2].classList.toggle('-translate-y-2');
+            lines[2].classList.toggle('-rotate-45');
+        });
+    </script>
+</body>
+
+</html>

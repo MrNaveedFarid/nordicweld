@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentru Clienți | NORDIC WELD</title>
+    <meta name="description"
+        content="Nordic Weld minimizes technical risk by exclusively handling certified welders. Understand how we ensure 100% compliance with Norwegian labor laws.">
+    
+    <!-- SEO Language Tags -->
+    <link rel="alternate" hreflang="ro" href="https://nordicweld.eu/clients.html" />
+    <link rel="alternate" hreflang="no" href="https://nordicweld.eu/lang/no/clients.html" />
+    <link rel="alternate" hreflang="et" href="https://nordicweld.eu/lang/et/clients.html" />
+    <link rel="alternate" hreflang="pl" href="https://nordicweld.eu/lang/pl/clients.html" />
+    <link rel="alternate" hreflang="ro" href="https://nordicweld.eu/lang/ro/clients.html" />
+    <link rel="alternate" hreflang="ru" href="https://nordicweld.eu/lang/ru/clients.html" />
+    <link rel="alternate" hreflang="x-default" href="https://nordicweld.eu/clients.html" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Reusing same CSS architecture from index.html -->
+    <style>
+        :root {
+            /* Theme Variables - Dark Mode (Default) */
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #141417;
+            --bg-overlay: rgba(10, 10, 12, 0.9);
+            --bg-footer: rgba(0, 0, 0, 0.9);
+
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+
+            --border-color: #222227;
+            --border-card: #33333a;
+
+            --accent-orange: #f97316;
+            --accent-orange-hover: #ea580c;
+            --accent-blue: #0ea5e9;
+
+            --glow-orange: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, rgba(10, 10, 12, 0) 70%);
+
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="light"] {
+            /* Theme Variables - Luminos Mode */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-overlay: rgba(255, 255, 255, 0.95);
+            --bg-footer: #f1f5f9;
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+
+            --border-color: #e2e8f0;
+            --border-card: #cbd5e1;
+
+            --accent-orange: #ea580c;
+            --accent-blue: #0284c7;
+
+            --glow-orange: radial-gradient(circle, rgba(234, 88, 12, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
+
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+            font-family: 'Roboto', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-head {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-primary);
+        }
+
+        .text-primary {
+            color: var(--text-primary);
+        }
+
+        .text-secondary {
+            color: var(--text-secondary);
+        }
+
+        .text-accent-orange {
+            color: var(--accent-orange);
+        }
+
+        .text-accent-blue {
+            color: var(--accent-blue);
+        }
+
+        .bg-primary {
+            background-color: var(--bg-primary);
+        }
+
+        .bg-secondary {
+            background-color: var(--bg-secondary);
+        }
+
+        .border-theme {
+            border-color: var(--border-color);
+        }
+
+        .header-glass {
+            background-color: var(--bg-overlay);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .glow-orange {
+            background: var(--glow-orange);
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-card);
+        }
+
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 44px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--border-card);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 3px;
+            content: "";
+            height: 18px;
+            left: 3px;
+            position: absolute;
+            transition: .4s;
+            width: 18px;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-orange);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .hamburger-line {
+            background-color: var(--text-primary);
+        }
+
+        /* Specific rules for accordion */
+        details[open] summary~* {
+            animation: sweep .5s ease-in-out;
+        }
+
+        @keyframes sweep {
+            0% {
+                opacity: 0;
+                transform: translateY(-10px)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        details>summary {
+            list-style: none;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="relative overflow-x-hidden selection:bg-orange-500 selection:text-white antialiased">
+    <div
+        class="glow-orange absolute top-32 left-0 w-[1000px] h-[1000px] rounded-full pointer-events-none z-0 mix-blend-screen transition-all duration-500">
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="fixed top-0 w-full z-50 header-glass transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../../index.html" class="font-head font-black tracking-widest text-primary text-2xl z-50">
+                NORDIC<span class="text-accent-orange">WELD</span>
+            </a>
+
+            <!-- Mobile Controls & Language Switcher -->
+            <div class="flex items-center gap-4 z-50 md:order-last">
+                
+                <!-- Global Language Switcher -->
+                <div class="relative group cursor-pointer border-r md:border-r-0 md:border-l border-theme pr-4 md:pr-0 md:pl-4">
+                    <div class="flex items-center gap-2 text-primary hover:text-accent-orange transition-colors font-head font-bold uppercase text-sm tracking-wider">
+                        <img src="https://flagcdn.com/w40/ro.png" alt="Română (RO)" class="w-6 h-4 md:w-8 md:h-5.5 object-cover shadow-sm rounded-sm">
+                        <span class="hidden md:inline">RO</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180 hidden md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <!-- Dropdown -->
+                    <div class="absolute right-0 top-full mt-4 w-48 bg-secondary border border-border-card rounded-sm shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right">
+                        <ul class="py-2 flex flex-col">
+                            <li><a href="../../clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/gb.png" class="w-5 h-3.5 object-cover rounded-sm"> English (EN)</a></li>
+                            <li><a href="../no/clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/no.png" class="w-5 h-3.5 object-cover rounded-sm"> Norsk (NO)</a></li>
+                            <li><a href="../et/clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/ee.png" class="w-5 h-3.5 object-cover rounded-sm"> Eesti (ET)</a></li>
+                            <li><a href="../pl/clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/pl.png" class="w-5 h-3.5 object-cover rounded-sm"> Polski (PL)</a></li>
+                            <li><a href="clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm font-bold text-accent-orange"><img src="https://flagcdn.com/w40/ro.png" class="w-5 h-3.5 object-cover rounded-sm"> Română (RO)</a></li>
+                            <li><a href="../ru/clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/ru.png" class="w-5 h-3.5 object-cover rounded-sm"> Русский (RU)</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Mobile Controls container -->
+                <div class="flex items-center gap-4 md:hidden z-50">
+                    <label class="theme-switch" for="checkbox-mobile" aria-label="Toggle Theme">
+                    <input type="checkbox" id="checkbox-mobile" class="theme-toggle-input" />
+                    <div class="slider"></div>
+                </label>
+
+                <button id="navToggle" class="flex flex-col gap-1.5 p-2" aria-label="Menu">
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav id="mainNav"
+                class="absolute md:relative top-0 left-0 w-full md:w-auto h-screen md:h-auto bg-primary md:bg-transparent -translate-y-full md:translate-y-0 transition-transform duration-300 flex items-center justify-center -z-10 md:z-auto border-b md:border-none border-theme">
+                <ul class="flex flex-col md:flex-row gap-8 md:gap-8 items-center text-center">
+                    <li><a href="../../index.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-primary hover:text-accent-orange transition-colors">Acasă</a>
+                    </li>
+                    <li><a href="clients.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-accent-orange transition-colors">For
+                            Clients</a></li>
+                    <li><a href="welders.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-primary hover:text-accent-blue transition-colors">Pentru Sudori</a></li>
+
+                    <!-- Desktop Theme Toggle -->
+                    <li class="hidden md:flex items-center ml-4 pl-4 border-l border-theme">
+                        <span class="text-xs font-head font-bold uppercase mr-2 text-secondary">Luminos</span>
+                        <label class="theme-switch" for="checkbox-desktop" aria-label="Toggle Theme">
+                            <input type="checkbox" id="checkbox-desktop" class="theme-toggle-input" />
+                            <div class="slider"></div>
+                        </label>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="pt-32 pb-24 relative z-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <p
+                class="font-head font-black tracking-[0.2em] text-accent-orange text-xs md:text-sm uppercase mb-4 animate-pulse">
+                Pentru Managerii de Proiect din Norvegia</p>
+            <h1 class="font-head font-black uppercase text-4xl md:text-6xl leading-[1.1] mb-8">
+                Personal de precizie.<br>Risc de conformitate zero.
+            </h1>
+
+            <div
+                class="space-y-6 text-lg font-light leading-relaxed mb-16 border-l-4 border-accent-orange pl-6 py-2 bg-secondary/50 rounded-r-sm shadow-sm backdrop-blur-sm">
+                <p>
+                    Ca manager de proiect, știți că sudura necesită precizie absolută, iar personalul nepotrivit pe șantier poate fi o greșeală costisitoare. În timp ce agențiile generaliste oferă toate tipurile de forță de muncă, noi am ales să facem exact un singur lucru — și să îl facem perfect.
+                </p>
+                <p>
+                    Specializarea noastră de 100% înseamnă că înțelegem cerințele dvs. stricte privind metodele, materialele și certificările. Nu aveți timp să explicați unei agenții generaliste exact ce necesită proiectul dvs.? Cu noi, nu este necesar.
+                </p>
+                <p>
+                    Furnizăm exclusiv sudori. Deoarece cunoaștem meseria și cerințele până la cel mai mic detaliu, găsim sudorul potrivit pentru nevoile dvs. în timp record. Cu noi, obțineți expertiză certificată, livrată curat și în deplină conformitate cu reglementările norvegiene de închiriere.
+                </p>
+            </div>
+
+            <!-- Technical Proof Blocks -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+                <div class="card p-5 rounded-sm border-l-2 border-l-accent-orange">
+                    <h4 class="font-head font-bold uppercase text-xs mb-2">Controlul Calificărilor</h4>
+                    <p class="font-light text-xs text-secondary">Un „certificat valid" nu este suficient. Garantăm o calificare cu adevărat adecvată proiectului prin potrivirea exactă a WPS și a materialelor.</p>
+                </div>
+                <div class="card p-5 rounded-sm border-l-2 border-l-accent-orange">
+                    <h4 class="font-head font-bold uppercase text-xs mb-2">Conștientizare ISO 3834</h4>
+                    <p class="font-light text-xs text-secondary">Ne aliniem perfect cu mediile de producție bazate pe documentație pentru a menține standardele dvs. de calitate.</p>
+                </div>
+                <div class="card p-5 rounded-sm border-l-2 border-l-accent-orange">
+                    <h4 class="font-head font-bold uppercase text-xs mb-2">Control Pre-Mobilizare</h4>
+                    <p class="font-light text-xs text-secondary">Verificarea riguroasă a documentelor înainte de desfășurare reduce drastic riscul de neconformități costisitoare pe șantier.</p>
+                </div>
+                <div class="card p-5 rounded-sm border-l-2 border-l-accent-orange">
+                    <h4 class="font-head font-bold uppercase text-xs mb-2">Conformitate Legală</h4>
+                    <p class="font-light text-xs text-secondary">Agenție de personal autorizată, garantând conformitatea activă cu Arbeidsmiljøloven și respectarea strictă a principiului tratamentului egal.</p>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <h2 class="font-head font-bold text-2xl uppercase mb-8 border-b border-theme pb-2">De Ce să Alegi Nordic Weld?
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-20">
+                <div class="card p-8 rounded-sm hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-accent-orange text-3xl mb-4">01.</div>
+                    <h3 class="font-head font-bold uppercase text-lg mb-3">Expertiză Certificată</h3>
+                    <p class="font-light text-sm">
+                        Sudura necesită precizie documentată. Furnizăm meșteri cu certificate de sudură valide și actualizate, respectând în principal standardul <strong>NS-EN ISO 9606</strong>. Asigurăm cu strictețe că sudorii noștri sunt calificați pentru metodele, materialele și Specificațiile de Procedură de Sudare (WPS) necesare proiectului dvs.
+                    </p>
+                </div>
+
+                <div
+                    class="card p-8 rounded-sm hover:-translate-y-1 transition-transform duration-300 border-t-2 border-t-accent-orange">
+                    <div class="text-accent-orange text-3xl mb-4">02.</div>
+                    <h3 class="font-head font-bold uppercase text-lg mb-3">Conformitate 100%</h3>
+                    <p class="font-light text-sm">
+                        Reglementările norvegiene privind <em>innstramminger i innleie</em> (restricționarea închirierii de personal) au devenit semnificativ mai stricte. Ca specialiști, cunoaștem în profunzime cerințele <em>Arbeidsmiljøloven</em>. Ne asigurăm că închirierea se desfășoară în mod strict legal, eliminând riscul de sancțiuni din partea Inspecției Muncii.
+                    </p>
+                </div>
+
+                <div
+                    class="card p-8 rounded-sm hover:-translate-y-1 transition-transform duration-300 border-t-2 border-t-accent-orange">
+                    <div class="text-accent-orange text-3xl mb-4">03.</div>
+                    <h3 class="font-head font-bold uppercase text-lg mb-3">Tratament Egal Garantat</h3>
+                    <p class="font-light text-sm">
+                        Luăm în serios responsabilitățile noastre de angajator. Sudorii noștri primesc exact salariile și condițiile de muncă la care au dreptul în conformitate cu <em>likebehandlingsprinsippet</em> (principiul tratamentului egal), inclusiv programul de lucru, orele suplimentare și concediul plătit.
+                    </p>
+                </div>
+
+                <div class="card p-8 rounded-sm hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-accent-orange text-3xl mb-4">04.</div>
+                    <h3 class="font-head font-bold uppercase text-lg mb-3">Control Complet al Sănătății și Securității (HSE)</h3>
+                    <p class="font-light text-sm">
+                        Documentele noastre sunt întotdeauna impecabile. Oferim documentație transparentă pentru ca dvs. să vă puteți îndeplini cu ușurință obligațiile de informare și consultare. Asigurăm și acorduri clare care definesc granița dintre responsabilitatea noastră formală de angajator și responsabilitatea dvs. HSE pe șantier.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Comprehensive Client Request Form -->
+            <div class="mt-20 max-w-3xl mx-auto mb-20">
+                <div class="text-center mb-8">
+                    <p class="text-xl font-light mb-2">Solicită Personal Specializat de Sudură</p>
+                    <p class="text-sm text-secondary font-light">Trimiteți cerințele proiectului dvs. mai jos pentru o potrivire exactă a calificărilor.</p>
+                </div>
+
+                <form action="https://formsubmit.co/thomas@nordicweld.eu" method="POST"
+                    class="card p-8 rounded-sm space-y-8">
+                    <!-- Honeypot -->
+                    <input type="text" name="_honey" style="display:none">
+                    <!-- Success Page Redirect -->
+                    <input type="hidden" name="_next" value="https://nordicweld.eu/clients.html#inquiry_sent">
+                    <!-- Subject -->
+                    <input type="hidden" name="_subject" value="New Client Manpower Request!">
+
+                    <!-- Informații de Contact -->
+                    <div>
+                        <h3 class="font-head font-bold uppercase text-accent-orange border-b border-theme pb-2 mb-4">1.
+                            Informații de Contact</h3>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-xs font-head font-bold uppercase text-secondary mb-1">Numele Companiei *</label>
+                                <input type="text" name="company" required
+                                    class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-head font-bold uppercase text-secondary mb-1">Persoană de Contact *</label>
+                                <input type="text" name="contact_person" required
+                                    class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-xs font-head font-bold uppercase text-secondary mb-1">Adresă de E-mail *</label>
+                                <input type="email" name="email" required
+                                    class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-head font-bold uppercase text-secondary mb-1">Număr de Telefon *</label>
+                                <input type="tel" name="phone" required
+                                    class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cerințe Tehnice -->
+                    <div>
+                        <h3 class="font-head font-bold uppercase text-accent-orange border-b border-theme pb-2 mb-4">2.
+                            Cerințe Tehnice</h3>
+
+                        <div class="mb-6">
+                            <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">PROCESUL DE SUDARE</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_mma" value="111 - MMA" class="accent-orange-500"> 111 –
+                                    MMA</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_mig" value="131 - MIG" class="accent-orange-500"> 131 –
+                                    MIG</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_mag_solid" value="135 - MAG solid wire" class="accent-orange-500">
+                                    135 – MAG solid wire</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_mag_flux" value="136 - MAG flux-cored wire"
+                                        class="accent-orange-500"> 136 – MAG flux-cored wire</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_metal_powder" value="138 - Metal powder"
+                                        class="accent-orange-500"> 138 – Metal powder</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_tig" value="141 - TIG" class="accent-orange-500"> 141 –
+                                    TIG</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_saw" value="121 - SAW" class="accent-orange-500"> 121 –
+                                    SAW</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label
+                                class="block text-xs font-head font-bold uppercase text-secondary mb-2">MATERIAL</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_carbon_steel" value="Oțel carbon" class="accent-orange-500"> Carbon
+                                    steel</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_stainless_steel" value="Oțel inoxidabil" class="accent-orange-500">
+                                    Oțel inoxidabil</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_duplex" value="Duplex" class="accent-orange-500"> Duplex</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_superduplex" value="Superduplex" class="accent-orange-500">
+                                    Superduplex</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_aluminium" value="Aluminium" class="accent-orange-500">
+                                    Aluminium</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_titanium" value="Titanium" class="accent-orange-500"> Titanium</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_inconel" value="Inconel" class="accent-orange-500"> Inconel</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">POZIȚIE ȘI DATE ȚEVI</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_plate" value="Tablă" class="accent-orange-500"> Tablă</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_pipe" value="Țeavă" class="accent-orange-500"> Țeavă</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_6g" value="6G" class="accent-orange-500"> 6G</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_5g" value="5G" class="accent-orange-500"> 5G</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_pf" value="PF" class="accent-orange-500"> PF</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_pc" value="PC" class="accent-orange-500"> PC</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label
+                                class="block text-xs font-head font-bold uppercase text-secondary mb-2">CERTIFICARE</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_1" value="EN ISO 9606-1" class="accent-orange-500"> EN ISO
+                                    9606-1</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_2" value="EN ISO 9606-2" class="accent-orange-500"> EN ISO
+                                    9606-2</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_3" value="EN ISO 9606-3" class="accent-orange-500"> EN ISO
+                                    9606-3</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_4" value="EN ISO 9606-4" class="accent-orange-500"> EN ISO
+                                    9606-4</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_5" value="EN ISO 9606-5" class="accent-orange-500"> EN ISO
+                                    9606-5</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_asme" value="ASME IX" class="accent-orange-500"> ASME IX</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_norsok" value="Experiență NORSOK" class="accent-orange-500"> NORSOK
+                                    experience</label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">COMENTARII SUPLIMENTARE</label>
+                            <textarea name="comments" rows="4"
+                                class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors"
+                                placeholder="Detalii specifice, cantități sau interval de timp?"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-orange-600 hover:bg-orange-500 text-white font-head font-bold uppercase tracking-wider text-sm py-4 rounded-sm transition-colors mt-8 shadow-[0_0_20px_rgba(14,165,233,0.7)]">
+                        Trimite Cererea de Personal
+                    </button>
+                </form>
+
+                <!-- Simple thank you anchor target -->
+                <div id="inquiry_sent"
+                    class="hidden target:block mt-8 p-4 bg-green-900/20 border border-green-500/30 rounded-sm text-center">
+                    <p class="text-green-400 font-bold">Cerere Primită cu Succes.</p>
+                    <p class="text-sm text-secondary">Echipa noastră tehnică va analiza cerințele dvs. și va răspunde în scurt timp.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <h2 class="font-head font-bold text-2xl uppercase mb-8 border-b border-theme pb-2">Întrebări Frecvente (FAQ)</h2>
+
+            <div class="space-y-4">
+                <details class="group card rounded-sm transition duration-300">
+                    <summary class="flex justify-between items-center font-head font-bold cursor-pointer p-6">
+                        <span>1. Este legal să angajezi sudori după recentele modificări de reglementare?</span>
+                        <span class="transition group-open:rotate-180 text-accent-orange ml-4 flex-shrink-0">▼</span>
+                    </summary>
+                    <div class="font-light text-sm px-6 pb-6 border-t border-theme pt-4 mt-2">
+                        Da, dar necesită respectarea unui cadru de reglementare mai strict, iar ca specialiști, vă ajutăm să faceți acest lucru 100% legal. Pentru industrie, ateliere, șantiere navale și facilități din afara șantierelor de construcții interzise din Oslo, regula principală este că închirierea este permisă dacă firma dvs. este legată de un contract colectiv (<em>tariffavtale</em>). Livrăm contracte care respectă cerințele <em>Arbeidsmiljøloven</em> (§ 14-12).
+                    </div>
+                </details>
+
+                <details class="group card rounded-sm transition duration-300">
+                    <summary class="flex justify-between items-center font-head font-bold cursor-pointer p-6">
+                        <span>2. Ce certificate de sudură dețin candidații europeni?</span>
+                        <span class="transition group-open:rotate-180 text-accent-orange ml-4 flex-shrink-0">▼</span>
+                    </summary>
+                    <div class="font-light text-sm px-6 pb-6 border-t border-theme pt-4 mt-2">
+                        Deoarece lucrăm exclusiv cu sudori, știm că un certificat incorect înseamnă oprirea producției. Sudorii noștri sunt certificați conform standardelor europene recunoscute, în principal NS-EN ISO 9606-1 pentru oțel. Trimitem întreaga documentație înainte de începerea proiectului.
+                    </div>
+                </details>
+
+                <details class="group card rounded-sm transition duration-300">
+                    <summary class="flex justify-between items-center font-head font-bold cursor-pointer p-6">
+                        <span>3. Cine este responsabil pentru HSE când închiriați sudori de la noi?</span>
+                        <span class="transition group-open:rotate-180 text-accent-orange ml-4 flex-shrink-0">▼</span>
+                    </summary>
+                    <div class="font-light text-sm px-6 pb-6 border-t border-theme pt-4 mt-2">
+                        Responsabilitatea este împărțită pentru a asigura cel mai sigur loc de muncă posibil. Noi (locatorul) deținem responsabilitatea formală de angajator și acoperim asigurarea obligatorie pentru accidente de muncă. Dvs. (locatarul) aveți responsabilitatea pentru gestionarea zilnică și siguranța la locul de muncă. Înainte de start, stabilim un acord scris clar.
+                    </div>
+                </details>
+
+                <details class="group card rounded-sm transition duration-300">
+                    <summary class="flex justify-between items-center font-head font-bold cursor-pointer p-6">
+                        <span>4. Cum sunt gestionate impozitele, asigurările sociale și înregistrarea sudorilor străini?</span>
+                        <span class="transition group-open:rotate-180 text-accent-orange ml-4 flex-shrink-0">▼</span>
+                    </summary>
+                    <div class="font-light text-sm px-6 pb-6 border-t border-theme pt-4 mt-2">
+                        Ne ocupăm de întregul proces birocratic. Deoarece candidații provin din Europa (cetățeni SEE), au dreptul de a lucra în Norvegia, dar trebuie înregistrați. Ne asigurăm că aceștia:
+                        <ul class="list-disc ml-6 mt-3 space-y-2">
+                            <li>Efectuează verificările de identitate la Administrația Fiscală Norvegiană pentru a primi un <em>D-nummer</em> (număr temporar de identitate).</li>
+                            <li>Au deducerile fiscale corecte prin <em>skattekort</em>, adesea utilizând schema simplificată PAYE (25% inclusiv contribuțiile de asigurări sociale).</li>
+                            <li>Au clarificat afilierile la asigurările sociale (utilizând formulare A1) în mod complet legal.</li>
+                        </ul>
+                        Dvs., ca locatar, nu trebuie să vă faceți griji în privința autorităților fiscale sau NAV — livrăm personal complet pregătit din punct de vedere administrativ.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== CLEAN FOOTER ===== -->
+    <footer class="py-16 relative z-10"
+        style="background-color: var(--bg-footer); border-top: 1px solid var(--border-color);">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="font-head font-black tracking-widest text-primary text-3xl mb-4">
+                NORDIC<span class="text-accent-orange">WELD</span>
+            </div>
+            <p class="text-secondary font-light text-sm mb-10 max-w-md mx-auto">
+                Personal specializat în sudură. Conformitate fără compromisuri.
+            </p>
+
+            <div
+                class="flex flex-col md:flex-row justify-center items-center gap-8 font-head font-bold text-sm text-primary">
+                <div class="flex items-center gap-2 hover:text-accent-orange transition-colors cursor-pointer">
+                    <span class="text-accent-orange">📞</span> +47 40333333
+                </div>
+                <div class="flex items-center gap-2 hover:text-accent-blue transition-colors cursor-pointer">
+                    <span class="text-accent-blue">✉️</span> office@nordicweld.eu
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-secondary">📍</span> NORDICWELD<br>Rotermanni tn 6, 10111 Tallinn
+                </div>
+            </div>
+
+            <div class="mt-16 pt-10 border-t border-theme flex flex-col items-center">
+                <p
+                    class="text-xs md:text-sm font-head font-bold uppercase tracking-[0.2em] text-secondary opacity-60 mb-8 text-center">
+                    Activăm în ecosistemul profesional al
+                </p>
+                <div class="flex flex-wrap md:flex-nowrap justify-center items-center gap-6 md:gap-10">
+                    <img src="../../logos/aew_logo.png" alt="Association of Estonian Welders"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="../../logos/eu flag.png" alt="EU Ecosystem"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="../../logos/european wleding assciation.png" alt="European Welding Association"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // --- Theme Toggle Logic ---
+        const themeInputs = document.querySelectorAll('.theme-toggle-input');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersLuminos = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+        let currentTheme = 'light';
+
+        htmlElement.setAttribute('data-theme', currentTheme);
+        themeInputs.forEach(input => {
+            input.checked = (currentTheme === 'light');
+        });
+
+        themeInputs.forEach(input => {
+            input.addEventListener('change', (e) => {
+                const isLuminos = e.target.checked;
+                const newTheme = isLuminos ? 'light' : 'dark';
+
+                htmlElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+
+                themeInputs.forEach(cb => {
+                    if (cb !== e.target) cb.checked = isLuminos;
+                });
+            });
+        });
+
+        // --- Mobile Nav Logic ---
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        const lines = navToggle.querySelectorAll('.hamburger-line');
+
+        navToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('-translate-y-full');
+
+            lines[0].classList.toggle('translate-y-2');
+            lines[0].classList.toggle('rotate-45');
+            lines[1].classList.toggle('opacity-0');
+            lines[2].classList.toggle('-translate-y-2');
+            lines[2].classList.toggle('-rotate-45');
+        });
+    </script>
+</body>
+
+</html>

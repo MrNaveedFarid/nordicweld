@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="et" class="scroll-smooth" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klientidele | NORDIC WELD</title>
+    <meta name="description"
+        content="Nordic Weld minimizes technical risk by exclusively handling certified welders. Understand how we ensure 100% compliance with Norwegian labor laws.">
+    
+    <!-- SEO Language Tags -->
+    <link rel="alternate" hreflang="et" href="https://nordicweld.eu/clients.html" />
+    <link rel="alternate" hreflang="no" href="https://nordicweld.eu/lang/no/clients.html" />
+    <link rel="alternate" hreflang="et" href="https://nordicweld.eu/lang/et/clients.html" />
+    <link rel="alternate" hreflang="pl" href="https://nordicweld.eu/lang/pl/clients.html" />
+    <link rel="alternate" hreflang="ro" href="https://nordicweld.eu/lang/ro/clients.html" />
+    <link rel="alternate" hreflang="ru" href="https://nordicweld.eu/lang/ru/clients.html" />
+    <link rel="alternate" hreflang="x-default" href="https://nordicweld.eu/clients.html" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Reusing same CSS architecture from index.html -->
+    <style>
+        :root {
+            /* Theme Variables - Dark Mode (Default) */
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #141417;
+            --bg-overlay: rgba(10, 10, 12, 0.9);
+            --bg-footer: rgba(0, 0, 0, 0.9);
+
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+
+            --border-color: #222227;
+            --border-card: #33333a;
+
+            --accent-orange: #f97316;
+            --accent-orange-hover: #ea580c;
+            --accent-blue: #0ea5e9;
+
+            --glow-orange: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, rgba(10, 10, 12, 0) 70%);
+
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="light"] {
+            /* Theme Variables - Hele Mode */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-overlay: rgba(255, 255, 255, 0.95);
+            --bg-footer: #f1f5f9;
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+
+            --border-color: #e2e8f0;
+            --border-card: #cbd5e1;
+
+            --accent-orange: #ea580c;
+            --accent-blue: #0284c7;
+
+            --glow-orange: radial-gradient(circle, rgba(234, 88, 12, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
+
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+            font-family: 'Roboto', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-head {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-primary);
+        }
+
+        .text-primary {
+            color: var(--text-primary);
+        }
+
+        .text-secondary {
+            color: var(--text-secondary);
+        }
+
+        .text-accent-orange {
+            color: var(--accent-orange);
+        }
+
+        .text-accent-blue {
+            color: var(--accent-blue);
+        }
+
+        .bg-primary {
+            background-color: var(--bg-primary);
+        }
+
+        .bg-secondary {
+            background-color: var(--bg-secondary);
+        }
+
+        .border-theme {
+            border-color: var(--border-color);
+        }
+
+        .header-glass {
+            background-color: var(--bg-overlay);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .glow-orange {
+            background: var(--glow-orange);
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-card);
+        }
+
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 44px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--border-card);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 3px;
+            content: "";
+            height: 18px;
+            left: 3px;
+            position: absolute;
+            transition: .4s;
+            width: 18px;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-orange);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .hamburger-line {
+            background-color: var(--text-primary);
+        }
+
+        /* Specific rules for accordion */
+        details[open] summary~* {
+            animation: sweep .5s ease-in-out;
+        }
+
+        @keyframes sweep {
+            0% {
+                opacity: 0;
+                transform: translateY(-10px)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        details>summary {
+            list-style: none;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="relative overflow-x-hidden selection:bg-orange-500 selection:text-white antialiased">
+    <div
+        class="glow-orange absolute top-32 left-0 w-[1000px] h-[1000px] rounded-full pointer-events-none z-0 mix-blend-screen transition-all duration-500">
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="fixed top-0 w-full z-50 header-glass transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../../index.html" class="font-head font-black tracking-widest text-primary text-2xl z-50">
+                NORDIC<span class="text-accent-orange">WELD</span>
+            </a>
+
+            <!-- Mobile Controls & Language Switcher -->
+            <div class="flex items-center gap-4 z-50 md:order-last">
+                
+                <!-- Global Language Switcher -->
+                <div class="relative group cursor-pointer border-r md:border-r-0 md:border-l border-theme pr-4 md:pr-0 md:pl-4">
+                    <div class="flex items-center gap-2 text-primary hover:text-accent-orange transition-colors font-head font-bold uppercase text-sm tracking-wider">
+                        <img src="https://flagcdn.com/w40/ee.png" alt="Eesti (ET)" class="w-6 h-4 md:w-8 md:h-5.5 object-cover shadow-sm rounded-sm">
+                        <span class="hidden md:inline">ET</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180 hidden md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <!-- Dropdown -->
+                    <div class="absolute right-0 top-full mt-4 w-48 bg-secondary border border-border-card rounded-sm shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right">
+                        <ul class="py-2 flex flex-col">
+                            <li><a href="../../clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/gb.png" class="w-5 h-3.5 object-cover rounded-sm"> English (EN)</a></li>
+                            <li><a href="../no/clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/no.png" class="w-5 h-3.5 object-cover rounded-sm"> Norsk (NO)</a></li>
+                            <li><a href="clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm font-bold text-accent-orange"><img src="https://flagcdn.com/w40/ee.png" class="w-5 h-3.5 object-cover rounded-sm"> Eesti (ET)</a></li>
+                            <li><a href="../pl/clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/pl.png" class="w-5 h-3.5 object-cover rounded-sm"> Polski (PL)</a></li>
+                            <li><a href="../ro/clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/ro.png" class="w-5 h-3.5 object-cover rounded-sm"> Română (RO)</a></li>
+                            <li><a href="../ru/clients.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/ru.png" class="w-5 h-3.5 object-cover rounded-sm"> Русский (RU)</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Mobile Controls container -->
+                <div class="flex items-center gap-4 md:hidden z-50">
+                    <label class="theme-switch" for="checkbox-mobile" aria-label="Toggle Theme">
+                    <input type="checkbox" id="checkbox-mobile" class="theme-toggle-input" />
+                    <div class="slider"></div>
+                </label>
+
+                <button id="navToggle" class="flex flex-col gap-1.5 p-2" aria-label="Menu">
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav id="mainNav"
+                class="absolute md:relative top-0 left-0 w-full md:w-auto h-screen md:h-auto bg-primary md:bg-transparent -translate-y-full md:translate-y-0 transition-transform duration-300 flex items-center justify-center -z-10 md:z-auto border-b md:border-none border-theme">
+                <ul class="flex flex-col md:flex-row gap-8 md:gap-8 items-center text-center">
+                    <li><a href="../../index.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-primary hover:text-accent-orange transition-colors">Avaleht</a>
+                    </li>
+                    <li><a href="clients.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-accent-orange transition-colors">For
+                            Clients</a></li>
+                    <li><a href="welders.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-primary hover:text-accent-blue transition-colors">Keevitajatele</a></li>
+
+                    <!-- Desktop Theme Toggle -->
+                    <li class="hidden md:flex items-center ml-4 pl-4 border-l border-theme">
+                        <span class="text-xs font-head font-bold uppercase mr-2 text-secondary">Hele</span>
+                        <label class="theme-switch" for="checkbox-desktop" aria-label="Toggle Theme">
+                            <input type="checkbox" id="checkbox-desktop" class="theme-toggle-input" />
+                            <div class="slider"></div>
+                        </label>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="pt-32 pb-24 relative z-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <p
+                class="font-head font-black tracking-[0.2em] text-accent-orange text-xs md:text-sm uppercase mb-4 animate-pulse">
+                Norra Projektijuhtidele</p>
+            <h1 class="font-head font-black uppercase text-4xl md:text-6xl leading-[1.1] mb-8">
+                Täppispersonal.<br>Null vastavusriski.
+            </h1>
+
+            <div
+                class="space-y-6 text-lg font-light leading-relaxed mb-16 border-l-4 border-accent-orange pl-6 py-2 bg-secondary/50 rounded-r-sm shadow-sm backdrop-blur-sm">
+                <p>
+                    Projektijuhina teate, et keevitamine nõuab täielikku täpsust, ja vale personal objektil võib olla kulukas viga. Kuigi üldised personaliagentuurid pakuvad igat tüüpi tööjõudu, oleme meie otsustanud teha täpselt ühte asja—ja teha seda täiuslikult.
+                </p>
+                <p>
+                    Meie 100% spetsialiseerumine tähendab, et mõistame teie rangeid nõudeid meetoditele, materjalidele ja sertifikaatidele. Kas teil napib aega üldisele agentuurile selgitada, mida teie projekt nõuab? Meiega seda ei juhtu.
+                </p>
+                <p>
+                    Pakume eranditult keevitajaid. Kuna tunneme käsitööd ja nõudeid viimse detailini, sobitame õige keevitaja teie vajadusega rekordajaga. Meilt saate sertifitseeritud ekspertiisi absoluutses vastavuses Norra rendieeskirjadega.
+                </p>
+            </div>
+
+            <!-- Technical Proof Blocks -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+                <div class="card p-5 rounded-sm border-l-2 border-l-accent-orange">
+                    <h4 class="font-head font-bold uppercase text-xs mb-2">Kvalifikatsiooni Kontroll</h4>
+                    <p class="font-light text-xs text-secondary">Kehtivast sertifikaadist ei piisa. Tagame täpse WPS-i ja materjaliga sobivuse.</p>
+                </div>
+                <div class="card p-5 rounded-sm border-l-2 border-l-accent-orange">
+                    <h4 class="font-head font-bold uppercase text-xs mb-2">ISO 3834 Teadlikkus</h4>
+                    <p class="font-light text-xs text-secondary">Joondume sujuvalt dokumentatsioonipõhiste tootmiskeskkondadega, et säilitada teie kvaliteedistandardeid.</p>
+                </div>
+                <div class="card p-5 rounded-sm border-l-2 border-l-accent-orange">
+                    <h4 class="font-head font-bold uppercase text-xs mb-2">Mobilisatsioonieelne Kontroll</h4>
+                    <p class="font-light text-xs text-secondary">Põhjalik dokumentide kontroll enne kaasamist vähendab drastiliselt kulukate mittevastavuste riski objektil.</p>
+                </div>
+                <div class="card p-5 rounded-sm border-l-2 border-l-accent-orange">
+                    <h4 class="font-head font-bold uppercase text-xs mb-2">Õiguslik Vastavus</h4>
+                    <p class="font-light text-xs text-secondary">Litsentseeritud personaliettevõte, mis tagab vastavuse töökeskkonnaseadusega (Arbeidsmiljøloven).</p>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <h2 class="font-head font-bold text-2xl uppercase mb-8 border-b border-theme pb-2">Miks Valida Nordic Weld?
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-20">
+                <div class="card p-8 rounded-sm hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-accent-orange text-3xl mb-4">01.</div>
+                    <h3 class="font-head font-bold uppercase text-lg mb-3">Sertifitseeritud Ekspertiis</h3>
+                    <p class="font-light text-sm">
+                        Keevitamine nõuab dokumenteeritud täpsust. Pakume keevitajaid, kellel on kehtivad ja ajakohased keevitussertifikaadid, peamiselt <strong>NS-EN ISO 9606</strong>. Kontrollime rangelt, et meie keevitajad vastaksid meetoditele, materjalidele ja WPS-ile.
+                    </p>
+                </div>
+
+                <div
+                    class="card p-8 rounded-sm hover:-translate-y-1 transition-transform duration-300 border-t-2 border-t-accent-orange">
+                    <div class="text-accent-orange text-3xl mb-4">02.</div>
+                    <h3 class="font-head font-bold uppercase text-lg mb-3">100% Vastavus</h3>
+                    <p class="font-light text-sm">
+                        Norra rendieeskirjad on muutunud oluliselt rangemaks. Spetsialistidena tunneme Arbeidsmiljøloveni nõudeid läbi ja lõhki. Tagame seadusliku rentimise, välistades trahvide riski.
+                    </p>
+                </div>
+
+                <div
+                    class="card p-8 rounded-sm hover:-translate-y-1 transition-transform duration-300 border-t-2 border-t-accent-orange">
+                    <div class="text-accent-orange text-3xl mb-4">03.</div>
+                    <h3 class="font-head font-bold uppercase text-lg mb-3">Garanteeritud Võrdne Kohtlemine</h3>
+                    <p class="font-light text-sm">
+                        Meie keevitajad saavad täpselt seda palka ja neid töötingimusi, millele neil on õigus võrdse kohtlemise põhimõtte kohaselt, sealhulgas ületunni- ja puhkusetasud. Tagame rentijale nullriski solidaarvastutuse ees.
+                    </p>
+                </div>
+
+                <div class="card p-8 rounded-sm hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-accent-orange text-3xl mb-4">04.</div>
+                    <h3 class="font-head font-bold uppercase text-lg mb-3">Täielik Kontroll Tööohutuse Üle</h3>
+                    <p class="font-light text-sm">
+                        Meie paberimajandus on alati veatu. Tagame selged kokkulepped, mis määratlevad piiri meie ametliku tööandja vastutuse ja teie ohutusvastutuse vahel objektil.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Comprehensive Client Request Form -->
+            <div class="mt-20 max-w-3xl mx-auto mb-20">
+                <div class="text-center mb-8">
+                    <p class="text-xl font-light mb-2">Telli Spetsialiseerunud Keevitajaid</p>
+                    <p class="text-sm text-secondary font-light">Esitage allpool oma projektinõuded täpse kvalifikatsioonivastavuse saamiseks.</p>
+                </div>
+
+                <form action="https://formsubmit.co/thomas@nordicweld.eu" method="POST"
+                    class="card p-8 rounded-sm space-y-8">
+                    <!-- Honeypot -->
+                    <input type="text" name="_honey" style="display:none">
+                    <!-- Success Page Redirect -->
+                    <input type="hidden" name="_next" value="https://nordicweld.eu/clients.html#inquiry_sent">
+                    <!-- Subject -->
+                    <input type="hidden" name="_subject" value="New Client Manpower Request!">
+
+                    <!-- Kontaktandmed -->
+                    <div>
+                        <h3 class="font-head font-bold uppercase text-accent-orange border-b border-theme pb-2 mb-4">1.
+                            Kontaktandmed</h3>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-xs font-head font-bold uppercase text-secondary mb-1">Ettevõtte Nimi *</label>
+                                <input type="text" name="company" required
+                                    class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-head font-bold uppercase text-secondary mb-1">Kontaktisik *</label>
+                                <input type="text" name="contact_person" required
+                                    class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-xs font-head font-bold uppercase text-secondary mb-1">E-posti Aadress *</label>
+                                <input type="email" name="email" required
+                                    class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-head font-bold uppercase text-secondary mb-1">Telefoninumber *</label>
+                                <input type="tel" name="phone" required
+                                    class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tehnilised Nõuded -->
+                    <div>
+                        <h3 class="font-head font-bold uppercase text-accent-orange border-b border-theme pb-2 mb-4">2.
+                            Tehnilised Nõuded</h3>
+
+                        <div class="mb-6">
+                            <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">KEEVITUSPROTSESS</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_mma" value="111 - MMA" class="accent-orange-500"> 111 –
+                                    MMA</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_mig" value="131 - MIG" class="accent-orange-500"> 131 –
+                                    MIG</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_mag_solid" value="135 - MAG solid wire" class="accent-orange-500">
+                                    135 – MAG solid wire</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_mag_flux" value="136 - MAG flux-cored wire"
+                                        class="accent-orange-500"> 136 – MAG flux-cored wire</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_metal_powder" value="138 - Metal powder"
+                                        class="accent-orange-500"> 138 – Metal powder</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_tig" value="141 - TIG" class="accent-orange-500"> 141 –
+                                    TIG</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="process_saw" value="121 - SAW" class="accent-orange-500"> 121 –
+                                    SAW</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label
+                                class="block text-xs font-head font-bold uppercase text-secondary mb-2">MATERJAL</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_carbon_steel" value="Süsinikteras" class="accent-orange-500"> Carbon
+                                    steel</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_stainless_steel" value="Roostevaba teras" class="accent-orange-500">
+                                    Roostevaba teras</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_duplex" value="Duplex" class="accent-orange-500"> Duplex</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_superduplex" value="Superduplex" class="accent-orange-500">
+                                    Superduplex</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_aluminium" value="Aluminium" class="accent-orange-500">
+                                    Aluminium</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_titanium" value="Titanium" class="accent-orange-500"> Titanium</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="mat_inconel" value="Inconel" class="accent-orange-500"> Inconel</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">KEEVITUSASENDID JA TORUD</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_plate" value="Plaat" class="accent-orange-500"> Plaat</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_pipe" value="Toru" class="accent-orange-500"> Toru</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_6g" value="6G" class="accent-orange-500"> 6G</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_5g" value="5G" class="accent-orange-500"> 5G</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_pf" value="PF" class="accent-orange-500"> PF</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="pos_pc" value="PC" class="accent-orange-500"> PC</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label
+                                class="block text-xs font-head font-bold uppercase text-secondary mb-2">SERTIFITSEERIMINE</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_1" value="EN ISO 9606-1" class="accent-orange-500"> EN ISO
+                                    9606-1</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_2" value="EN ISO 9606-2" class="accent-orange-500"> EN ISO
+                                    9606-2</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_3" value="EN ISO 9606-3" class="accent-orange-500"> EN ISO
+                                    9606-3</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_4" value="EN ISO 9606-4" class="accent-orange-500"> EN ISO
+                                    9606-4</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_9606_5" value="EN ISO 9606-5" class="accent-orange-500"> EN ISO
+                                    9606-5</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_asme" value="ASME IX" class="accent-orange-500"> ASME IX</label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                        name="cert_norsok" value="NORSOK Kogemus" class="accent-orange-500"> NORSOK
+                                    experience</label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-head font-bold uppercase text-secondary mb-2">TÄIENDAVAD KOMMENTAARID</label>
+                            <textarea name="comments" rows="4"
+                                class="w-full bg-primary border border-theme rounded-sm px-4 py-2 text-primary focus:outline-none focus:border-accent-orange transition-colors"
+                                placeholder="Konkreetsed üksikasjad, kogused või ajakava?"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-orange-600 hover:bg-orange-500 text-white font-head font-bold uppercase tracking-wider text-sm py-4 rounded-sm transition-colors mt-8 shadow-[0_0_20px_rgba(14,165,233,0.7)]">
+                        Esita Tööjõupäring
+                    </button>
+                </form>
+
+                <!-- Simple thank you anchor target -->
+                <div id="inquiry_sent"
+                    class="hidden target:block mt-8 p-4 bg-green-900/20 border border-green-500/30 rounded-sm text-center">
+                    <p class="text-green-400 font-bold">Päring Edukalt Vastu Jõudnud.</p>
+                    <p class="text-sm text-secondary">Meie tehniline meeskond vaatab teie nõuded läbi ja vastab peagi.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <h2 class="font-head font-bold text-2xl uppercase mb-8 border-b border-theme pb-2">Korduma Kippuvad Küsimused (KKK)</h2>
+
+            <div class="space-y-4">
+                <details class="group card rounded-sm transition duration-300">
+                    <summary class="flex justify-between items-center font-head font-bold cursor-pointer p-6">
+                        <span>1. Kas keevitajate rentimine pärast hiljutisi eeskirjade muudatusi on seaduslik?</span>
+                        <span class="transition group-open:rotate-180 text-accent-orange ml-4 flex-shrink-0">▼</span>
+                    </summary>
+                    <div class="font-light text-sm px-6 pb-6 border-t border-theme pt-4 mt-2">
+                        Jah, see nõuab karmimast raamistikust kinnipidamist, kuid meie spetsialistidena aitame teil seda 100% seaduslikult teha. Tööstuse ja laevatehaste jaoks on rentimine peamiselt lubatud kollektiivlepinguga (tariffavtale). Koostame lepingud vastavalt seadustele.
+                    </div>
+                </details>
+
+                <details class="group card rounded-sm transition duration-300">
+                    <summary class="flex justify-between items-center font-head font-bold cursor-pointer p-6">
+                        <span>2. Milliseid keevitussertifikaate Euroopa kandidaadid omavad?</span>
+                        <span class="transition group-open:rotate-180 text-accent-orange ml-4 flex-shrink-0">▼</span>
+                    </summary>
+                    <div class="font-light text-sm px-6 pb-6 border-t border-theme pt-4 mt-2">
+                        Meie keevitajad on sertifitseeritud tunnustatud Euroopa standardite, peamiselt NS-EN ISO 9606-1 järgi terasele. Sobitame teie projekti nõutud keevitusprotsessid kandidaatide paberitega.
+                    </div>
+                </details>
+
+                <details class="group card rounded-sm transition duration-300">
+                    <summary class="flex justify-between items-center font-head font-bold cursor-pointer p-6">
+                        <span>3. Kes vastutab HSE eest keevitajate rentimisel?</span>
+                        <span class="transition group-open:rotate-180 text-accent-orange ml-4 flex-shrink-0">▼</span>
+                    </summary>
+                    <div class="font-light text-sm px-6 pb-6 border-t border-theme pt-4 mt-2">
+                        Vastutus on jagatud. Meil on ametlik tööandja vastutus ja katame kohustusliku tööõnnetuskindlustuse. Teil kui rentijal on vastutus igapäevase juhtimise ja ohutuse eest objektil.
+                    </div>
+                </details>
+
+                <details class="group card rounded-sm transition duration-300">
+                    <summary class="flex justify-between items-center font-head font-bold cursor-pointer p-6">
+                        <span>4. Kuidas on korraldatud maksude maksmine, sotsiaalkindlustus ja registreerimine?</span>
+                        <span class="transition group-open:rotate-180 text-accent-orange ml-4 flex-shrink-0">▼</span>
+                    </summary>
+                    <div class="font-light text-sm px-6 pb-6 border-t border-theme pt-4 mt-2">
+                        Meie hoolitseme kogu bürokraatliku protsessi eest. Registreerime kandidaadid nii, et nad töötavad 100% seaduslikult.
+                        <ul class="list-disc ml-6 mt-3 space-y-2">
+                            <li>ID-kontroll Norra maksuametis D-numbri saamiseks.</li>
+                            <li>Maksud arvatakse korrektselt maha (skattekort/PAYE 25%).</li>
+                            <li>Sotsiaalkindlustuskorraldus on selge (A1 vormid).</li>
+                        </ul>
+                        Teil rentijana pole vaja muretseda maksuametiga; me anname teile sajaprotsendiliselt kontrollitud töötajad.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== CLEAN FOOTER ===== -->
+    <footer class="py-16 relative z-10"
+        style="background-color: var(--bg-footer); border-top: 1px solid var(--border-color);">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="font-head font-black tracking-widest text-primary text-3xl mb-4">
+                NORDIC<span class="text-accent-orange">WELD</span>
+            </div>
+            <p class="text-secondary font-light text-sm mb-10 max-w-md mx-auto">
+                Spetsialiseerunud keevituspersonal. Täielik vastavus.
+            </p>
+
+            <div
+                class="flex flex-col md:flex-row justify-center items-center gap-8 font-head font-bold text-sm text-primary">
+                <div class="flex items-center gap-2 hover:text-accent-orange transition-colors cursor-pointer">
+                    <span class="text-accent-orange">📞</span> +47 40333333
+                </div>
+                <div class="flex items-center gap-2 hover:text-accent-blue transition-colors cursor-pointer">
+                    <span class="text-accent-blue">✉️</span> office@nordicweld.eu
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-secondary">📍</span> NORDICWELD<br>Rotermanni tn 6, 10111 Tallinn
+                </div>
+            </div>
+
+            <div class="mt-16 pt-10 border-t border-theme flex flex-col items-center">
+                <p
+                    class="text-xs md:text-sm font-head font-bold uppercase tracking-[0.2em] text-secondary opacity-60 mb-8 text-center">
+                    Tegutseme professionaalses ökosüsteemis
+                </p>
+                <div class="flex flex-wrap md:flex-nowrap justify-center items-center gap-6 md:gap-10">
+                    <img src="../../logos/aew_logo.png" alt="Association of Estonian Welders"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="../../logos/eu flag.png" alt="EU Ecosystem"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="../../logos/european wleding assciation.png" alt="European Welding Association"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // --- Theme Toggle Logic ---
+        const themeInputs = document.querySelectorAll('.theme-toggle-input');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersHele = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+        let currentTheme = 'light';
+
+        htmlElement.setAttribute('data-theme', currentTheme);
+        themeInputs.forEach(input => {
+            input.checked = (currentTheme === 'light');
+        });
+
+        themeInputs.forEach(input => {
+            input.addEventListener('change', (e) => {
+                const isHele = e.target.checked;
+                const newTheme = isHele ? 'light' : 'dark';
+
+                htmlElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+
+                themeInputs.forEach(cb => {
+                    if (cb !== e.target) cb.checked = isHele;
+                });
+            });
+        });
+
+        // --- Mobile Nav Logic ---
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        const lines = navToggle.querySelectorAll('.hamburger-line');
+
+        navToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('-translate-y-full');
+
+            lines[0].classList.toggle('translate-y-2');
+            lines[0].classList.toggle('rotate-45');
+            lines[1].classList.toggle('opacity-0');
+            lines[2].classList.toggle('-translate-y-2');
+            lines[2].classList.toggle('-rotate-45');
+        });
+    </script>
+</body>
+
+</html>

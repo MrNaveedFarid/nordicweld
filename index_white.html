@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="no" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORDIC WELD | Spesialister på sveisere</title>
+    <meta name="description"
+        content="Nordic Weld formidler KUN sertifiserte sveisere fra Baltikum til norsk industri og anlegg. Lovlig, trygt og med full kontroll på papirene.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nw-dark': '#ffffff',
+                        'nw-card': '#f9fafb',
+                        'nw-border': '#e5e7eb',
+                        'nw-orange': '#f97316',
+                        'nw-blue': '#0ea5e9',
+                    },
+                    fontFamily: {
+                        head: ['Montserrat', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS for specific background effects */
+        body {
+            background-color: #ffffff;
+        }
+
+        .glow-orange {
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, rgba(10, 10, 12, 0) 70%);
+        }
+
+        .glow-blue {
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, rgba(10, 10, 12, 0) 70%);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 1)), url('./hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Accordion styles */
+        details>summary {
+            list-style: none;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="font-body text-gray-700 relative overflow-x-hidden selection:bg-nw-orange selection:text-white">
+
+    <!-- Glow Effects -->
+    <div
+        class="glow-orange absolute top-0 -left-64 w-[800px] h-[800px] rounded-full pointer-events-none z-0 mix-blend-multiply opacity-50">
+    </div>
+    <div
+        class="glow-blue absolute top-[100vh] -right-64 w-[800px] h-[800px] rounded-full pointer-events-none z-0 mix-blend-multiply opacity-50">
+    </div>
+    <div
+        class="glow-orange absolute top-[250vh] -left-64 w-[800px] h-[800px] rounded-full pointer-events-none z-0 mix-blend-multiply opacity-50">
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-nw-border">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#top" class="font-head font-black tracking-widest text-gray-900 text-2xl z-50">
+                NORDIC<span class="text-nw-orange">WELD</span>
+            </a>
+
+            <!-- Hamburger Menu -->
+            <button id="navToggle" class="md:hidden flex flex-col gap-1.5 z-50 p-2" aria-label="Menu">
+                <span class="block w-6 h-0.5 bg-white transition-all"></span>
+                <span class="block w-6 h-0.5 bg-white transition-all"></span>
+                <span class="block w-6 h-0.5 bg-white transition-all"></span>
+            </button>
+
+            <!-- Navigation -->
+            <nav id="mainNav"
+                class="absolute md:relative top-0 left-0 w-full md:w-auto h-screen md:h-auto bg-white md:bg-transparent -translate-y-full md:translate-y-0 transition-transform duration-300 flex items-center justify-center -z-10 md:z-auto border-b md:border-none border-nw-border">
+                <ul class="flex flex-col md:flex-row gap-8 md:gap-10 text-center">
+                    <li><a href="#bedrifter"
+                            class="font-head font-bold uppercase text-sm tracking-wider hover:text-nw-orange transition-colors">For
+                            Bedrifter</a></li>
+                    <li><a href="#sveisere"
+                            class="font-head font-bold uppercase text-sm tracking-wider hover:text-nw-blue transition-colors">For
+                            Sveisere</a></li>
+                    <li><a href="#compliance"
+                            class="font-head font-bold uppercase text-sm tracking-wider hover:text-nw-orange transition-colors">Regelverk</a>
+                    </li>
+                    <li><a href="#kontakt"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-gray-600 hover:text-gray-900 transition-colors">Kontakt</a>
+                    </li>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="top" class="hero-bg min-h-screen flex items-center pt-20 relative z-10">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <p
+                class="font-head font-bold uppercase tracking-[0.2em] text-nw-orange text-xs md:text-sm mb-6 animate-pulse">
+                Spesialister på formidling av sertifiserte sveisere
+            </p>
+            <h1
+                class="font-head font-black uppercase text-4xl md:text-6xl lg:text-7xl text-gray-900 leading-[1.1] mb-8 drop-shadow-sm">
+                Vi formidler ikke <br class="hidden md:block">hvem som helst.<br>
+                Vi formidler <span class="text-nw-orange">KUN sveisere.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">
+                Lovlig, trygt og med full kontroll på papirene. <br class="hidden md:block">Baltisk fagkompetanse – til
+                norsk industri og anlegg.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== FOR BEDRIFTER ===== -->
+    <section id="bedrifter" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1 relative group">
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-nw-orange to-yellow-600 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
+                </div>
+                <img src="./bedrifter.jpg" alt="Industriell oppdragsgiver"
+                    class="relative rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-500 w-full object-cover aspect-square">
+            </div>
+
+            <div class="order-1 md:order-2">
+                <p class="font-head font-black text-nw-orange text-xs tracking-widest uppercase mb-4">For Norske
+                    Prosjektledere</p>
+                <h2 class="font-head font-bold text-3xl md:text-5xl text-gray-900 uppercase leading-tight mb-6">
+                    Trygg og lovlig innleie av spesialister
+                </h2>
+                <div class="space-y-6 text-gray-600 font-light text-lg">
+                    <p>Som prosjektleder vet du at sveisearbeid krever presisjon, og at feil folk på feil plass kan
+                        koste dyrt. Mens andre bemanningsbyråer tilbyr alt mulig, har vi valgt én nisje:
+                        <strong>Sveisefaget.</strong>
+                    </p>
+                    <p>Vi matcher riktig sveiser til ditt behov på rekordtid. Hos oss får du sertifisert fagkompetanse,
+                        levert ryddig og i fullt samsvar med norske innleieregler.</p>
+                </div>
+
+                <!-- Accordion -->
+                <div class="mt-12 space-y-4">
+                    <h3 class="font-head font-bold text-gray-900 uppercase text-xl border-b border-nw-border pb-2 mb-6">
+                        Hvorfor velge Nordic Weld?</h3>
+
+                    <details class="group bg-nw-card rounded-lg border border-nw-border">
+                        <summary
+                            class="flex justify-between items-center font-head font-bold text-gray-900 cursor-pointer list-none p-5">
+                            <span>Sertifisert fagkompetanse</span>
+                            <span class="transition group-open:rotate-180 text-nw-orange">▼</span>
+                        </summary>
+                        <div class="text-gray-600 text-sm font-light px-5 pb-5 leading-relaxed">
+                            Vi stiller med fagarbeidere som har gyldige sveisesertifikater iht. NS-EN ISO 9606. Vi
+                            kvalitetssikrer metodene (WPS) prosjektet krever.
+                        </div>
+                    </details>
+
+                    <details class="group bg-nw-card rounded-lg border border-nw-border">
+                        <summary
+                            class="flex justify-between items-center font-head font-bold text-gray-900 cursor-pointer list-none p-5">
+                            <span>100 % trygghet rundt innleieregler</span>
+                            <span class="transition group-open:rotate-180 text-nw-orange">▼</span>
+                        </summary>
+                        <div class="text-gray-600 text-sm font-light px-5 pb-5 leading-relaxed">
+                            Vi kjenner arbeidsmiljølovens krav, innleieregler i Osloregionen, og sørger for ryddige
+                            avtaler (§ 14-12) med tillitsvalgte for tillatt innleie.
+                        </div>
+                    </details>
+
+                    <details class="group bg-nw-card rounded-lg border border-nw-border">
+                        <summary
+                            class="flex justify-between items-center font-head font-bold text-gray-900 cursor-pointer list-none p-5">
+                            <span>Garantert likebehandling</span>
+                            <span class="transition group-open:rotate-180 text-nw-orange">▼</span>
+                        </summary>
+                        <div class="text-gray-600 text-sm font-light px-5 pb-5 leading-relaxed">
+                            Sveiserne får de lønns- og arbeidsvilkårene de har krav på etter aml. § 14-12a. Din risiko
+                            for solidaransvar er eliminert.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOR SVEISERE ===== -->
+    <section id="sveisere" class="py-24 relative z-10 border-t border-nw-border bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+
+            <div>
+                <p class="font-head font-black text-nw-blue text-xs tracking-widest uppercase mb-4">For Sveisere fra
+                    Baltikum</p>
+                <h2 class="font-head font-bold text-3xl md:text-5xl text-gray-900 uppercase leading-tight mb-6">
+                    Velkommen til Norge!<br>Vi forstår ditt fag.
+                </h2>
+                <div class="space-y-6 text-gray-600 font-light text-lg mb-12">
+                    <p>Vurderer du å reise til Norge for å jobbe som sveiser? Nordic Weld driver KUN med sveisere. Vi
+                        snakker samme språk som deg. Vi forstår sertifikatene dine (NS-EN ISO 9606) og hvilke materialer
+                        (135 MAG, 141 TIG) du er ekspert på.</p>
+                    <p>Sikkerheten er førsteprioritet. Vi organiserer bolig, betaler norsk lønn inkludert overtid, og
+                        ordner D-nummer og skattekort for deg.</p>
+                </div>
+
+                <div class="bg-nw-card p-8 rounded-lg border border-nw-blue/30 shadow-[0_0_30px_rgba(14,165,233,0.1)]">
+                    <h3 class="font-head font-bold text-gray-900 uppercase text-xl mb-6">Våre 5 Absolutte Krav:</h3>
+                    <ul class="space-y-4 text-gray-600 font-light">
+                        <li class="flex gap-3"><span class="text-nw-blue font-bold">1.</span> Gyldig sveisesertifikat
+                            (ISO 9606) som matcher prosjektet.</li>
+                        <li class="flex gap-3"><span class="text-nw-blue font-bold">2.</span> Gyldig legitimasjon for
+                            arbeid i Norge (EØS).</li>
+                        <li class="flex gap-3"><span class="text-nw-blue font-bold">3.</span> Personlig ID-kontroll
+                            (D-nummer).</li>
+                        <li class="flex gap-3"><span class="text-nw-blue font-bold">4.</span> Signert skriftlig arbeids-
+                            og oppdragsavtale.</li>
+                        <li class="flex gap-3"><span class="text-nw-blue font-bold">5.</span> Forpliktelse til norske
+                            HMS-krav og verneutstyr.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="relative group">
+                <div
+                    class="absolute -inset-1 bg-gradient-to-l from-nw-blue to-cyan-500 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
+                </div>
+                <!-- Fixed Caucasian Welder Image, using robust Unsplash Source link -->
+                <img src="./sveiser.jpg" alt="Erfaren kaukasisk sveiser"
+                    class="relative rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-500 w-full object-cover aspect-[4/5] object-top">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== COMPLIANCE ===== -->
+    <section id="compliance" class="py-24 relative z-10 border-y border-nw-border">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <p class="font-head font-black text-nw-orange text-xs tracking-widest uppercase mb-4">Compliance & Byråkrati
+            </p>
+            <h2 class="font-head font-bold text-3xl md:text-5xl text-white uppercase leading-tight mb-6">
+                Alt papirarbeid på stell
+            </h2>
+            <p class="text-gray-600 font-light text-lg mb-16">
+                Som seriøs bemanningsaktør håndterer vi alt av formaliteter fra A til Å, så verken innleier eller utleid
+                fagarbeider trenger å bekymre seg for det byråkratiske.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div
+                    class="bg-nw-card p-8 rounded-lg border-t-2 border-nw-orange hover:-translate-y-2 transition-transform duration-300">
+                    <h4 class="font-head font-bold text-gray-900 uppercase mb-3">A-melding & Skatt</h4>
+                    <p class="text-sm text-gray-600 font-light">Rapportering av lønn, kildeskatt (PAYE) og
+                        arbeidsgiveravgift direkte til Skatteetaten.</p>
+                </div>
+                <div
+                    class="bg-nw-card p-8 rounded-lg border-t-2 border-nw-blue hover:-translate-y-2 transition-transform duration-300">
+                    <h4 class="font-head font-bold text-gray-900 uppercase mb-3">EØS & Trygd</h4>
+                    <p class="text-sm text-gray-600 font-light">Helhetlig avklaring av trygdetilhørighet (A1-skjema) i
+                        tråd med internasjonalt EØS-regelverk.</p>
+                </div>
+                <div
+                    class="bg-nw-card p-8 rounded-lg border-t-2 border-gray-400 hover:-translate-y-2 transition-transform duration-300">
+                    <h4 class="font-head font-bold text-gray-900 uppercase mb-3">Arbeidstilsynet</h4>
+                    <p class="text-sm text-gray-600 font-light">Registrert bemanningsforetak som retter oss 100% etter
+                        arbeidsmiljølovens krav.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CLEAN FOOTER ===== -->
+    <footer id="kontakt" class="py-20 relative z-10 bg-gray-100">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="font-head font-black tracking-widest text-gray-900 text-4xl mb-6">
+                NORDIC<span class="text-nw-orange">WELD</span>
+            </div>
+            <p class="text-gray-600 font-light text-lg mb-12 max-w-xl mx-auto">
+                Din pålitelige brobygger mellom baltisk håndverk og norsk oppdragsgiver. Seriøsitet i alle ledd.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-gray-900 font-head font-bold">
+                <div class="flex items-center gap-3">
+                    <span class="text-nw-orange text-xl">📞</span> +47 40333333
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-nw-blue text-xl">✉️</span> office@nordicweld.eu
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-gray-600 text-xl">📍</span> NORDICWELD<br>Rotermanni tn 6, 10111 Tallinn
+                </div>
+            </div>
+
+            <div class="mt-16 pt-10 border-t border-nw-border flex flex-col items-center">
+                <p
+                    class="text-xs md:text-sm font-head font-bold uppercase tracking-[0.2em] text-gray-500 mb-8 text-center">
+                    Operating Within the Professional Ecosystem Of
+                </p>
+                <div class="flex flex-wrap justify-center items-center gap-10 md:gap-16">
+                    <img src="./logos/aew_logo.png" alt="Association of Estonian Welders"
+                        class="h-24 md:h-32 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="./logos/eu flag.png" alt="EU Ecosystem"
+                        class="h-24 md:h-32 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="./logos/european wleding assciation.png" alt="European Welding Association"
+                        class="h-24 md:h-32 w-auto object-contain hover:scale-105 transition-all duration-300">
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Nav Toggle Logic
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        const spans = navToggle.querySelectorAll('span');
+
+        navToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('-translate-y-full');
+            mainNav.classList.toggle('bg-nw-dark/95');
+
+            // Hamburger animation
+            spans[0].classList.toggle('translate-y-2');
+            spans[0].classList.toggle('rotate-45');
+            spans[1].classList.toggle('opacity-0');
+            spans[2].classList.toggle('-translate-y-2');
+            spans[2].classList.toggle('-rotate-45');
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.add('-translate-y-full');
+                spans[0].classList.remove('translate-y-2', 'rotate-45');
+                spans[1].classList.remove('opacity-0');
+                spans[2].classList.remove('-translate-y-2', '-rotate-45');
+            });
+        });
+    </script>
+
+</body>
+
+</html>

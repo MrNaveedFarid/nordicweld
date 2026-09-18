@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORDIC WELD | Welding Specialists</title>
+    <meta name="description"
+        content="Nordic Weld exclusively provides certified European candidates to Norwegian industry and construction. Legal, safe, and fully compliant.">
+    
+    <!-- SEO Language Tags -->
+    <link rel="alternate" hreflang="ro" href="https://nordicweld.eu/index.html" />
+    <link rel="alternate" hreflang="no" href="https://nordicweld.eu/lang/no/index.html" />
+    <link rel="alternate" hreflang="et" href="https://nordicweld.eu/lang/et/index.html" />
+    <link rel="alternate" hreflang="pl" href="https://nordicweld.eu/lang/pl/index.html" />
+    <link rel="alternate" hreflang="ro" href="https://nordicweld.eu/lang/ro/index.html" />
+    <link rel="alternate" hreflang="ru" href="https://nordicweld.eu/lang/ru/index.html" />
+    <link rel="alternate" hreflang="x-default" href="https://nordicweld.eu/index.html" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Theme Variables - Dark Mode (Default) */
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #141417;
+            --bg-overlay: rgba(10, 10, 12, 0.9);
+            --bg-hero-overlay: rgba(10, 10, 12, 0.7);
+            --bg-footer: rgba(0, 0, 0, 0.9);
+
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            /* Tailwind gray-400 */
+            --text-muted: #6b7280;
+            /* Tailwind gray-500 */
+
+            --border-color: #222227;
+            --border-card: #33333a;
+
+            --accent-orange: #f97316;
+            --accent-orange-hover: #ea580c;
+            --accent-blue: #0ea5e9;
+
+            /* Glow effects */
+            --glow-orange: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, rgba(10, 10, 12, 0) 70%);
+            --glow-blue: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, rgba(10, 10, 12, 0) 70%);
+
+            /* Shadows */
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+            --shadow-glow-blue: 0 0 30px rgba(14, 165, 233, 0.1);
+        }
+
+        [data-theme="light"] {
+            /* Theme Variables - Luminos Mode */
+            --bg-primary: #f8fafc;
+            /* Tailwind slate-50 */
+            --bg-secondary: #ffffff;
+            --bg-overlay: rgba(255, 255, 255, 0.95);
+            --bg-hero-overlay: rgba(248, 250, 252, 0.6);
+            --bg-footer: #f1f5f9;
+            /* Tailwind slate-100 */
+
+            --text-primary: #0f172a;
+            /* Tailwind slate-900 */
+            --text-secondary: #475569;
+            /* Tailwind slate-600 */
+            --text-muted: #94a3b8;
+            /* Tailwind slate-400 */
+
+            --border-color: #e2e8f0;
+            /* Tailwind slate-200 */
+            --border-card: #cbd5e1;
+            /* Tailwind slate-300 */
+
+            /* Keep accents same for brand consistency, slightly adjusted for contrast if needed */
+            --accent-orange: #ea580c;
+            --accent-blue: #0284c7;
+
+            /* Glow effects adjusted for light mode */
+            --glow-orange: radial-gradient(circle, rgba(234, 88, 12, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
+            --glow-blue: radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
+
+            /* Shadows for light mode */
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-glow-blue: 0 0 30px rgba(2, 132, 199, 0.05);
+        }
+
+        /* Base Styles using Variables */
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+            font-family: 'Roboto', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-head {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-primary);
+        }
+
+        .text-primary {
+            color: var(--text-primary);
+        }
+
+        .text-secondary {
+            color: var(--text-secondary);
+        }
+
+        .text-accent-orange {
+            color: var(--accent-orange);
+        }
+
+        .text-accent-blue {
+            color: var(--accent-blue);
+        }
+
+        .bg-primary {
+            background-color: var(--bg-primary);
+        }
+
+        .bg-secondary {
+            background-color: var(--bg-secondary);
+        }
+
+        .border-theme {
+            border-color: var(--border-color);
+        }
+
+        .border-card {
+            border-color: var(--border-card);
+        }
+
+        /* Specific Component Styles */
+        .header-glass {
+            background-color: var(--bg-overlay);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(to bottom, var(--bg-hero-overlay), var(--bg-primary)), url('../../hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .glow-orange {
+            background: var(--glow-orange);
+        }
+
+        .glow-blue {
+            background: var(--glow-blue);
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-orange);
+            color: #ffffff !important;
+            /* Always white text on orange btn */
+            transition: background-color 0.3s ease;
+            white-space: normal; /* Allow wrapping for longer words */
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-orange-hover);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            white-space: normal; /* Allow wrapping for longer words */
+            text-align: center;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 44px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--border-card);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 3px;
+            content: "";
+            height: 18px;
+            left: 3px;
+            position: absolute;
+            transition: .4s;
+            width: 18px;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-orange);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .hamburger-line {
+            background-color: var(--text-primary);
+        }
+    </style>
+    <!-- Tailwind CSS for utility classes (layout, spacing, typography sizes) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="relative overflow-x-hidden selection:bg-orange-500 selection:text-white antialiased">
+
+    <!-- Glow Effects -->
+    <div
+        class="glow-orange absolute top-0 -left-64 w-[800px] h-[800px] rounded-full pointer-events-none z-0 mix-blend-screen transition-all duration-500">
+    </div>
+    <div
+        class="glow-blue absolute top-[100vh] -right-64 w-[800px] h-[800px] rounded-full pointer-events-none z-0 mix-blend-screen transition-all duration-500">
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="fixed top-0 w-full z-50 header-glass transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../../index.html" class="font-head font-black tracking-widest text-primary text-2xl z-50">
+                NORDIC<span class="text-accent-orange">WELD</span>
+            </a>
+
+            <!-- Mobile Controls & Language Switcher -->
+            <div class="flex items-center gap-4 z-50 md:order-last">
+                
+                <!-- Global Language Switcher -->
+                <div class="relative group cursor-pointer border-r md:border-r-0 md:border-l border-theme pr-4 md:pr-0 md:pl-4">
+                    <div class="flex items-center gap-2 text-primary hover:text-accent-orange transition-colors font-head font-bold uppercase text-sm tracking-wider">
+                        <img src="https://flagcdn.com/w40/ro.png" alt="Română (RO)" class="w-6 h-4 md:w-8 md:h-5.5 object-cover shadow-sm rounded-sm">
+                        <span class="hidden md:inline">RO</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180 hidden md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <!-- Dropdown -->
+                    <div class="absolute right-0 top-full mt-4 w-48 bg-secondary border border-border-card rounded-sm shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right">
+                        <ul class="py-2 flex flex-col">
+                            <li><a href="../../index.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/gb.png" class="w-5 h-3.5 object-cover rounded-sm"> English (EN)</a></li>
+                            <li><a href="../no/index.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/no.png" class="w-5 h-3.5 object-cover rounded-sm"> Norsk (NO)</a></li>
+                            <li><a href="../et/index.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/ee.png" class="w-5 h-3.5 object-cover rounded-sm"> Eesti (ET)</a></li>
+                            <li><a href="../pl/index.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/pl.png" class="w-5 h-3.5 object-cover rounded-sm"> Polski (PL)</a></li>
+                            <li><a href="index.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm font-bold text-accent-orange"><img src="https://flagcdn.com/w40/ro.png" class="w-5 h-3.5 object-cover rounded-sm"> Română (RO)</a></li>
+                            <li><a href="../ru/index.html" class="flex items-center gap-3 px-4 py-2 hover:bg-primary transition-colors text-sm text-secondary hover:text-primary"><img src="https://flagcdn.com/w40/ru.png" class="w-5 h-3.5 object-cover rounded-sm"> Русский (RU)</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Mobile Controls container (Toggle + Hamburger) -->
+                <div class="flex items-center gap-4 md:hidden z-50">
+                    <label class="theme-switch" for="checkbox-mobile" aria-label="Toggle Theme">
+                    <input type="checkbox" id="checkbox-mobile" class="theme-toggle-input" />
+                    <div class="slider"></div>
+                </label>
+
+                <button id="navToggle" class="flex flex-col gap-1.5 p-2" aria-label="Menu">
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                    <span class="hamburger-line block w-6 h-0.5 transition-all"></span>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav id="mainNav"
+                class="absolute md:relative top-0 left-0 w-full md:w-auto h-screen md:h-auto bg-primary md:bg-transparent -translate-y-full md:translate-y-0 transition-transform duration-300 flex items-center justify-center -z-10 md:z-auto border-b md:border-none border-theme">
+                <ul class="flex flex-col md:flex-row gap-8 md:gap-8 items-center text-center">
+                    <li><a href="clients.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-primary hover:text-accent-orange transition-colors">For
+                            Clients</a></li>
+                    <li><a href="welders.html"
+                            class="font-head font-bold uppercase text-sm tracking-wider text-primary hover:text-accent-blue transition-colors">For
+                            Welders</a></li>
+
+                    <!-- Desktop Theme Toggle -->
+                    <li class="hidden md:flex items-center ml-4 pl-4 border-l border-theme">
+                        <span class="text-xs font-head font-bold uppercase mr-2 text-secondary">Luminos</span>
+                        <label class="theme-switch" for="checkbox-desktop" aria-label="Toggle Theme">
+                            <input type="checkbox" id="checkbox-desktop" class="theme-toggle-input" />
+                            <div class="slider"></div>
+                        </label>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero-bg min-h-screen flex items-center pt-20 relative z-10 transition-all duration-500">
+        <div class="max-w-4xl mx-auto px-6 text-center mt-16 md:mt-24">
+            <p
+                class="font-head font-bold uppercase tracking-[0.2em] text-accent-orange text-xs md:text-sm mb-6 animate-pulse">
+                Specialiști de elită în personal de sudură
+            </p>
+            <h1
+                class="font-head font-black uppercase text-4xl md:text-6xl lg:text-7xl leading-[1.1] mb-8 drop-shadow-2xl">
+                Nu furnizăm <br class="hidden md:block">oricui.<br>
+                Furnizăm <span class="text-accent-orange">DOAR sudori.</span>
+            </h1>
+            <p class="text-base md:text-xl text-secondary max-w-2xl mx-auto font-light leading-relaxed mb-10 px-2 lg:px-0">
+                Legal, sigur și cu control absolut asupra documentației. <br class="hidden md:block">Măiestrie europeană pentru industria norvegiană.
+            </p>
+
+            <div
+                class="mb-10 text-sm border border-theme bg-secondary/50 backdrop-blur-sm p-4 rounded-sm inline-block text-left mx-auto">
+                <p class="font-head font-bold text-accent-orange mb-2">Închiriere autorizată de personal în Norvegia.</p>
+                <ul class="text-secondary font-light space-y-1">
+                    <li class="flex items-center gap-2"><span class="text-accent-blue">✓</span> Personal Certificat EN ISO 9606</li>
+                    <li class="flex items-center gap-2"><span class="text-accent-blue">✓</span> Aliniere Strictă la WPS
+                    </li>
+                    <li class="flex items-center gap-2"><span class="text-accent-blue">✓</span> Documentație Trasabilă 100%</li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="clients.html"
+                    class="btn-primary font-head font-bold uppercase tracking-wider text-sm px-8 py-4 rounded-sm">Solicită Sudori</a>
+                <a href="welders.html"
+                    class="btn-outline font-head font-bold uppercase tracking-wider text-sm px-8 py-4 rounded-sm">Aplică pentru Loc de Muncă în Norvegia</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BOUTIQUE PROPOSITION ===== -->
+    <section class="py-24 relative z-10 bg-secondary border-b border-theme transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1 relative group">
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-orange-500 to-yellow-600 rounded-sm blur opacity-25 group-hover:opacity-40 transition duration-1000">
+                </div>
+                <img src="../../shipyard_welding.png" alt="Industrial client"
+                    class="relative rounded-sm shadow-2xl brightness-110 contrast-110 saturate-125 transition-all duration-700 w-full object-cover aspect-square">
+            </div>
+
+            <div class="order-1 md:order-2">
+                <p class="font-head font-black text-accent-orange text-xs tracking-widest uppercase mb-4">Calitate Fără Compromisuri</p>
+                <h2 class="font-head font-bold text-3xl md:text-5xl uppercase leading-tight mb-6">
+                    O Agenție de Nișă <br>Pentru Sudură de Înaltă Calitate
+                </h2>
+                <div class="space-y-6 font-light text-lg">
+                    <p>
+                        Nu suntem o firmă generalistă de resurse umane care încearcă să ocupe fiecare rol tehnic. Nordic Weld este o agenție de nișă înalt specializată, dedicată exclusiv meseriei de sudor.
+                    </p>
+                    <p>
+                        Înțelegem nuanțele tehnice ale 135 MAG, 141 TIG și cerințele complexe WPS mai bine decât oricine altcineva de pe piață. Focalizarea noastră extremă reduce drastic riscul tehnic pentru clienți și garantează că sudorii noștri corespund exact calificărilor cerute de proiect.
+                    </p>
+                    <div class="text-sm border-l-2 border-accent-blue pl-4 py-2 mt-4 text-secondary">
+                        <p class="mb-1"><strong class="text-primary">Control Riguros al Calificărilor:</strong></p>
+                        <p>Verificăm toate certificatele (111 / 135 / 136 / 138 / 141) în raport cu cerințele privind grupele de materiale și pozițiile de sudare. Valabilitatea certificatelor este confirmată, iar conformitatea WPS este stabilită înainte de orice desfășurare de personal.</p>
+                    </div>
+                </div>
+
+                <div class="mt-10 grid grid-cols-2 gap-6 border-t border-theme pt-10">
+                    <div>
+                        <h4 class="font-head font-bold uppercase text-primary mb-2">Pentru Clienți</h4>
+                        <p class="text-sm font-light mb-4">Eliminați riscurile de conformitate și asigurați o execuție corectă de prima dată.</p>
+                        <a href="clients.html"
+                            class="text-accent-orange font-bold text-sm uppercase tracking-wide hover:underline flex items-center gap-1">Află mai multe <span>→</span></a>
+                    </div>
+                    <div>
+                        <h4 class="font-head font-bold uppercase text-primary mb-2">Pentru Sudori</h4>
+                        <p class="text-sm font-light mb-4">Lucrează cu un angajator care îți înțelege cu adevărat certificările.</p>
+                        <a href="welders.html"
+                            class="text-accent-blue font-bold text-sm uppercase tracking-wide hover:underline flex items-center gap-1">Read
+                            more <span>→</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CLEAN FOOTER ===== -->
+    <footer class="py-16 relative z-10"
+        style="background-color: var(--bg-footer); border-top: 1px solid var(--border-color);">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="font-head font-black tracking-widest text-primary text-3xl mb-4">
+                NORDIC<span class="text-accent-orange">WELD</span>
+            </div>
+            <p class="text-secondary font-light text-sm mb-10 max-w-md mx-auto">
+                Personal specializat în sudură. Conformitate fără compromisuri.
+            </p>
+
+            <div
+                class="flex flex-col md:flex-row justify-center items-center gap-8 font-head font-bold text-sm text-primary">
+                <div class="flex items-center gap-2 hover:text-accent-orange transition-colors cursor-pointer">
+                    <span class="text-accent-orange">📞</span> +47 40333333
+                </div>
+                <div class="flex items-center gap-2 hover:text-accent-blue transition-colors cursor-pointer">
+                    <span class="text-accent-blue">✉️</span> office@nordicweld.eu
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-secondary">📍</span> NORDICWELD<br>Rotermanni tn 6, 10111 Tallinn
+                </div>
+            </div>
+
+            <div class="mt-16 pt-10 border-t border-theme flex flex-col items-center">
+                <p
+                    class="text-xs md:text-sm font-head font-bold uppercase tracking-[0.2em] text-secondary opacity-60 mb-8 text-center">
+                    Activăm în ecosistemul profesional al
+                </p>
+                <div class="flex flex-wrap md:flex-nowrap justify-center items-center gap-6 md:gap-10">
+                    <img src="../../logos/aew_logo.png" alt="Association of Estonian Welders"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="../../logos/eu flag.png" alt="EU Ecosystem"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                    <img src="../../logos/european wleding assciation.png" alt="European Welding Association"
+                        class="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-all duration-300">
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // --- Theme Toggle Logic ---
+        const themeInputs = document.querySelectorAll('.theme-toggle-input');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme or system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersLuminos = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+        // Determine initial theme
+        let currentTheme = 'light'; // Default
+
+        // Apply initial theme
+        htmlElement.setAttribute('data-theme', currentTheme);
+        themeInputs.forEach(input => {
+            input.checked = (currentTheme === 'light');
+        });
+
+        // Handle toggle change
+        themeInputs.forEach(input => {
+            input.addEventListener('change', (e) => {
+                const isLuminos = e.target.checked;
+                const newTheme = isLuminos ? 'light' : 'dark';
+
+                htmlElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+
+                // Sync all toggles
+                themeInputs.forEach(cb => {
+                    if (cb !== e.target) cb.checked = isLuminos;
+                });
+            });
+        });
+
+        // --- Mobile Nav Logic ---
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        const lines = navToggle.querySelectorAll('.hamburger-line');
+
+        navToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('-translate-y-full');
+            // Background is handled by bg-primary class internally
+
+            // Hamburger animation
+            lines[0].classList.toggle('translate-y-2');
+            lines[0].classList.toggle('rotate-45');
+            lines[1].classList.toggle('opacity-0');
+            lines[2].classList.toggle('-translate-y-2');
+            lines[2].classList.toggle('-rotate-45');
+        });
+    </script>
+</body>
+
+</html>
